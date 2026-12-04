@@ -7,15 +7,19 @@ It advises. It does not require any tool, language, or pipeline, so it fits a on
 ## How to use it
 
 1. Fork or clone this repo.
-2. Open it in the AI coding agent or assistant you use, and ask it to follow `skill/SKILL.md`. Example: "Follow skill/SKILL.md and help me plan my migration."
+2. Open it in the AI coding agent or assistant you use, and ask it to follow `cms-to-builder-migration/SKILL.md`. Example: "Follow cms-to-builder-migration/SKILL.md and help me plan my migration."
 3. Answer the interview. Your answers and plan are saved in `migration-workspace/`, which is git-ignored so nothing sensitive is committed by accident.
-4. No agent? Read the files yourself in this order: `skill/questionnaire.md`, `skill/risks.md`, `skill/playbook.md`, `skill/considerations.md`, then `skill/builder-gotchas.md`.
+4. No agent? Read the files yourself in this order: `cms-to-builder-migration/questionnaire.md`, `cms-to-builder-migration/risks.md`, `cms-to-builder-migration/playbook.md`, `cms-to-builder-migration/considerations.md`, then `cms-to-builder-migration/builder-gotchas.md`.
 
 Do not paste credentials or customer data into a conversation with an agent.
 
+## Installing it into another repo
+
+Everything the skill needs is in the `cms-to-builder-migration/` folder. To use it in a repo that already has its own skills, copy that whole folder in as its own folder. For Claude Code, that is `.claude/skills/cms-to-builder-migration/`. Do not merge its files into a folder that already holds another skill. The entry file must stay named `SKILL.md`, because that is the name agents look for. Skills are found by folder, so it will not clash with a `SKILL.md` you already have elsewhere.
+
 ## Running it from your app repo (optional)
 
-If you run the skill from your application's repo, the agent can read your code and pre-fill parts of the interview: your registered components, routing and redirects, locale setup, and sometimes the old CMS's content types. See `skill/code-context.md`.
+If you run the skill from your application's repo, the agent can read your code and pre-fill parts of the interview: your registered components, routing and redirects, locale setup, and sometimes the old CMS's content types. See `cms-to-builder-migration/code-context.md`.
 
 - Keep this skill as its own repo and link or copy it into your app repo, so it does not drift from the maintained version. Check how your agent loads skills from another folder.
 - The agent will read your code. It is told never to open `.env` or other secret files, but check your own setup before you run it on sensitive code.
@@ -27,13 +31,13 @@ If you run the skill from your application's repo, the agent can read your code 
 
 | Path | Contents |
 | --- | --- |
-| `skill/SKILL.md` | The entry point an agent follows: interview, size, plan, review |
-| `skill/code-context.md` | Optional: what to read from your app's code, and what the code cannot tell you |
-| `skill/questionnaire.md` | Discovery questions, with why each matters and the decision it needs |
-| `skill/playbook.md` | Phases, gates, and the properties each phase should have |
-| `skill/considerations.md` | Checklists by area |
-| `skill/risks.md` | Risk ratings, sizing signals, decision log |
-| `skill/builder-gotchas.md` | Builder-specific notes, labeled as observations |
+| `cms-to-builder-migration/SKILL.md` | The entry point an agent follows: interview, size, plan, review |
+| `cms-to-builder-migration/code-context.md` | Optional: what to read from your app's code, and what the code cannot tell you |
+| `cms-to-builder-migration/questionnaire.md` | Discovery questions, with why each matters and the decision it needs |
+| `cms-to-builder-migration/playbook.md` | Phases, gates, and the properties each phase should have |
+| `cms-to-builder-migration/considerations.md` | Checklists by area |
+| `cms-to-builder-migration/risks.md` | Risk ratings, sizing signals, decision log |
+| `cms-to-builder-migration/builder-gotchas.md` | Builder-specific notes, labeled as observations |
 | `AGENTS.md` | Guide for anyone improving this repo |
 | `docs/` | Decisions, open questions, and a template for sharing what you learned |
 | `scripts/check.sh` | Scan for stray identifiers and secrets before you commit |

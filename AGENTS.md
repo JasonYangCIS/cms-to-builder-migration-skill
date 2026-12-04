@@ -1,6 +1,6 @@
 # Maintainer guide (for agents and people improving this repo)
 
-This repo is a living skill. If you are here to plan your own migration, follow `skill/SKILL.md` instead. This file is for improving the repo itself.
+This repo is a living skill. If you are here to plan your own migration, follow `cms-to-builder-migration/SKILL.md` instead. This file is for improving the repo itself.
 
 ## What this repo is for
 
@@ -11,10 +11,10 @@ Audience: the people running a migration, and the agents helping them. Write for
 ## Principles to preserve when editing
 
 1. **Advise, don't prescribe.** State the goal or property first, then list ways to get it. Do not require a tool, language, pipeline, or agent loop.
-2. **Source-CMS agnostic.** Nothing in `skill/` may assume a specific source CMS. Target-specific (Builder) knowledge belongs in `skill/builder-gotchas.md` and is labeled.
-3. **Few musts.** The only firm rules are the four safety rules in `skill/SKILL.md`. Do not add a new "must" without a written reason in `docs/decisions.md`. Prefer a recommendation with a reason.
+2. **Source-CMS agnostic.** Nothing in `cms-to-builder-migration/` may assume a specific source CMS. Target-specific (Builder) knowledge belongs in `cms-to-builder-migration/builder-gotchas.md` and is labeled.
+3. **Few musts.** The only firm rules are the four safety rules in `cms-to-builder-migration/SKILL.md`. Do not add a new "must" without a written reason in `docs/decisions.md`. Prefer a recommendation with a reason.
 4. **Honest about evidence.** See "Evidence labels". Never state something about Builder's behavior as fact unless it is documented or observed, and say which.
-5. **No tool names in the skill core.** `skill/*.md` should work for any agent that can read files and chat. Tool- or connector-specific detail goes in clearly marked optional notes.
+5. **No tool names in the skill core.** `cms-to-builder-migration/*.md` should work for any agent that can read files and chat. Tool- or connector-specific detail goes in clearly marked optional notes.
 6. **Written for the person doing the migration.** No assumptions about who is advising whom, no internal jargon, no references to a specific company's staff or process.
 7. **Prefer small and real.** Each added question or checklist item should earn its place.
 
@@ -30,7 +30,7 @@ When new evidence contradicts an old note, edit the note, keep the date, and rec
 
 ## How to make a change
 
-1. Read `skill/SKILL.md`, then the file you are editing.
+1. Read `cms-to-builder-migration/SKILL.md`, then the file you are editing.
 2. Make the smallest edit that does the job. Match the existing tables and wording.
 3. If you add a question, fill all columns (question, why it matters, decision needed).
 4. If you add a Builder note, add its evidence label and say how to test it.
@@ -55,7 +55,7 @@ Never commit real customer or company data, credentials, real space or entry IDs
 - Not tested on a real migration.
 - Localization, personalization, and targeting beyond URL are described but never exercised.
 - Connector versus Write API guidance is from one small space. Rate limits and throughput are unknown.
-- The code-context step (`skill/code-context.md`) is untested on a real app repo.
+- The code-context step (`cms-to-builder-migration/code-context.md`) is untested on a real app repo.
 - No worked example yet.
 - No reference implementation is included on purpose. If one is added, label it one way to do it, with its tested scale.
 
