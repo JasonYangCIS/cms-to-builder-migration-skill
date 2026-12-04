@@ -21,6 +21,10 @@ Working list. When one is answered, move the answer into the skill (with an evid
 - What is the shortest version of the questionnaire a team will actually complete?
 - Is one `SKILL.md` enough, or should sizing and planning be separate skills?
 
+- Which agents can load this skill from a folder outside the repo they are running in? Is a copy, a submodule, or a plugin the best way to link it into an app repo?
+- Does the code-context scan find registered components reliably across frameworks and SDK versions? The scan guidance is generic and untested.
+- How much app code is it appropriate for the agent to read, and what should a team review before running it on sensitive code?
+
 ## Scope
 
 - Should a worked example per source type (structured CMS, HTML-blob CMS) be added?

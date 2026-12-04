@@ -4,6 +4,7 @@ Newest first. Add a row when a decision is made or reversed. Say why, so a later
 
 | Date | Decision | Why | Alternatives considered |
 | --- | --- | --- | --- |
+| 2026-12-03 | Reading the app's code is an optional step, not a requirement. | Code reveals registered components, routing, and redirects, which sharpens the mapping. But many teams plan before they have app code, and the code does not show the Builder space itself. | Make code context mandatory. Ignore code. |
 | 2026-12-03 | The skill advises and does not prescribe a pipeline, language, or agent loop. | Teams use different tools, and small migrations may need none. Goals with options travel better. | Ship the reference pipeline as the method. |
 | 2026-12-03 | Four firm rules only: no publish without a human decision, approved mapping, reviewed pilot plus rollback before production, scoped credentials. | These are safety, not method. Everything else is a recommendation with a reason. | Make every recommendation a rule. Make everything advisory. |
 | 2026-12-03 | Source CMS stays agnostic. Target (Builder) knowledge is isolated in one labeled file. | The skill should help migrate from any CMS, but Builder-specific behavior is where teams get surprised. | Support a list of named source CMSs. |

@@ -13,11 +13,22 @@ It advises. It does not require any tool, language, or pipeline, so it fits a on
 
 Do not paste credentials or customer data into a conversation with an agent.
 
+## Running it from your app repo (optional)
+
+If you run the skill from your application's repo, the agent can read your code and pre-fill parts of the interview: your registered components, routing and redirects, locale setup, and sometimes the old CMS's content types. See `skill/code-context.md`.
+
+- Keep this skill as its own repo and link or copy it into your app repo, so it does not drift from the maintained version. Check how your agent loads skills from another folder.
+- The agent will read your code. It is told never to open `.env` or other secret files, but check your own setup before you run it on sensitive code.
+- `migration-workspace/` must be git-ignored in your app repo too. Add it to that repo's `.gitignore`.
+- Code shows what your app does, not what is in your Builder space. The agent will ask you to confirm anything it found.
+- It is optional. The skill works without app code.
+
 ## What is in it
 
 | Path | Contents |
 | --- | --- |
 | `skill/SKILL.md` | The entry point an agent follows: interview, size, plan, review |
+| `skill/code-context.md` | Optional: what to read from your app's code, and what the code cannot tell you |
 | `skill/questionnaire.md` | Discovery questions, with why each matters and the decision it needs |
 | `skill/playbook.md` | Phases, gates, and the properties each phase should have |
 | `skill/considerations.md` | Checklists by area |

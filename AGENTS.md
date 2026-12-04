@@ -55,6 +55,7 @@ Never commit real customer or company data, credentials, real space or entry IDs
 - Not tested on a real migration.
 - Localization, personalization, and targeting beyond URL are described but never exercised.
 - Connector versus Write API guidance is from one small space. Rate limits and throughput are unknown.
+- The code-context step (`skill/code-context.md`) is untested on a real app repo.
 - No worked example yet.
 - No reference implementation is included on purpose. If one is added, label it one way to do it, with its tested scale.
 

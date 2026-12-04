@@ -11,13 +11,14 @@ The person you are helping is the user. They know their content and their constr
 
 ## What to do
 
-1. Read `questionnaire.md` and interview the user, one section at a time. Record each answer, an owner, and a status (answered, blocked, not applicable). Do not guess answers. If the user does not know, mark it blocked and say who might.
-2. Save the answers in `migration-workspace/answers.md`. This folder is git-ignored so nothing sensitive is committed by accident.
-3. Use the answers to size the work and rate the risks with `risks.md`. Explain the top risks in plain words.
-4. Build a plan from `playbook.md`: the phases, a gate for each, and a named person who signs each gate. Save it in `migration-workspace/plan.md`.
-5. Walk `considerations.md` with the user before the pilot and again before cutover. Raise anything that has no owner.
-6. If the target is Builder, apply `builder-gotchas.md`. Those notes are Builder-specific and labeled as observations.
-7. Keep decisions in the decision log in `risks.md` (copy it into `migration-workspace/decisions.md`).
+1. If you are running inside the user's application repo, offer to read the code for context first, following `code-context.md`. This is optional. Never read secrets, and treat what you find as "from code, confirm".
+2. Read `questionnaire.md` and interview the user, one section at a time. Record each answer, an owner, and a status (answered, blocked, not applicable). Pre-fill from code context where you have it, and mark those answers for confirmation. Do not guess answers. If the user does not know, mark it blocked and say who might.
+3. Save the answers in `migration-workspace/answers.md`. This folder is git-ignored so nothing sensitive is committed by accident.
+4. Use the answers to size the work and rate the risks with `risks.md`. Explain the top risks in plain words.
+5. Build a plan from `playbook.md`: the phases, a gate for each, and a named person who signs each gate. Save it in `migration-workspace/plan.md`.
+6. Walk `considerations.md` with the user before the pilot and again before cutover. Raise anything that has no owner.
+7. If the target is Builder, apply `builder-gotchas.md`. Those notes are Builder-specific and labeled as observations.
+8. Keep decisions in the decision log in `risks.md` (copy it into `migration-workspace/decisions.md`).
 
 ## Firm rules (safety, not method)
 
