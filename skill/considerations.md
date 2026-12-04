@@ -13,7 +13,7 @@ Walk each area before the pilot and again before cutover. Tick an item only when
 - [ ] Reference graph: circular links, shared components used on many pages, links to deleted or unpublished entries.
 - [ ] Inline versus shared: a component copied into every page cannot be updated centrally later.
 - [ ] Draft versus published state: a published entry can link to an unpublished one.
-- [ ] Version history: confirm whether it is needed. Customers often assume it migrates.
+- [ ] Version history: confirm whether it is needed. Teams often assume it migrates.
 - [ ] Ordering: list order, featured items, curated collections.
 
 ## URLs, SEO, and discoverability
@@ -48,7 +48,7 @@ Walk each area before the pilot and again before cutover. Tick an item only when
 - [ ] Named owners for mapping approval, content review, publish authority, and go or no-go.
 - [ ] Content freeze or delta plan for edits made during the run.
 - [ ] Editor training and workflow changes.
-- [ ] One status view for stakeholders.
+- [ ] One status view that everyone with a stake can check.
 - [ ] A mapping nobody read is not an approval.
 
 ## Security, privacy, and compliance
@@ -74,7 +74,7 @@ Walk each area before the pilot and again before cutover. Tick an item only when
 - Redirects and internal links, the most common cause of an SEO drop.
 - A content freeze or delta plan.
 - Who publishes, and in what order.
-- What the customer accepts losing, in writing.
+- What you accept losing, in writing.
 - A baseline for success.
 - Asset URLs inside rich text.
 - Cleanup of test data.

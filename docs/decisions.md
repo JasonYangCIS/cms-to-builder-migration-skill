@@ -4,9 +4,9 @@ Newest first. Add a row when a decision is made or reversed. Say why, so a later
 
 | Date | Decision | Why | Alternatives considered |
 | --- | --- | --- | --- |
-| 2026-12-03 | The skill advises and does not prescribe a pipeline, language, or agent loop. | Customers use different tools, and small migrations may need none. Goals with options travel better. | Ship the reference pipeline as the method. |
+| 2026-12-03 | The skill advises and does not prescribe a pipeline, language, or agent loop. | Teams use different tools, and small migrations may need none. Goals with options travel better. | Ship the reference pipeline as the method. |
 | 2026-12-03 | Four firm rules only: no publish without a human decision, approved mapping, reviewed pilot plus rollback before production, scoped credentials. | These are safety, not method. Everything else is a recommendation with a reason. | Make every recommendation a rule. Make everything advisory. |
-| 2026-12-03 | Source CMS stays agnostic. Target (Builder) knowledge is isolated in one labeled file. | The skill should help migrate from any CMS, but Builder-specific behavior is where customers get surprised. | Support a list of named source CMSs. |
+| 2026-12-03 | Source CMS stays agnostic. Target (Builder) knowledge is isolated in one labeled file. | The skill should help migrate from any CMS, but Builder-specific behavior is where teams get surprised. | Support a list of named source CMSs. |
 | 2026-12-03 | Builder claims carry evidence labels (documented, observed, unverified). | A wrong claim was caught only by testing. Others would be too. | State findings as plain facts. |
-| 2026-12-03 | A fresh repo, not a fork, and no reference pipeline in v1. | Avoids carrying customer data or untested scale claims. | Fork the pilot repo. |
+| 2026-12-03 | A fresh repo, not a fork of the pilot repo, and no reference pipeline in v1. | Avoids carrying private data or untested scale claims. | Fork the pilot repo. |
 | 2026-12-03 | Skill files avoid tool names. | Works with any agent that can read files and chat. | Write for one agent. |

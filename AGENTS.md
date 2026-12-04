@@ -1,21 +1,22 @@
 # Maintainer guide (for agents and people improving this repo)
 
-This repo is a living skill. You are probably here to improve it, not to run it. To run the migration interview, follow `skill/SKILL.md` instead.
+This repo is a living skill. If you are here to plan your own migration, follow `skill/SKILL.md` instead. This file is for improving the repo itself.
 
 ## What this repo is for
 
-Advice for migrating content from any CMS into Builder.io: a discovery interview, a phased plan with gates, checklists, risk ratings, and Builder-specific notes. It started from a small Contentful to Builder pilot (about a dozen real entries, one sandbox space) and from discussions about how a customer engineer would guide large migrations. Almost nothing here has been tested on a real customer yet.
+Help for teams migrating content from any CMS into Builder.io, who fork or clone the repo and run the skill themselves: a discovery interview, a phased plan with gates, checklists, risk ratings, and Builder-specific notes. It started from a small pilot (about a dozen entries, one sandbox space) and a design discussion. Almost nothing here has been tested on a real migration yet.
 
-Audience: customer engineers and the agents helping them, and sometimes customers directly.
+Audience: the people running a migration, and the agents helping them. Write for them: "you" in human-facing docs, "the user" in instructions to an agent. Do not write as if one person is advising another.
 
 ## Principles to preserve when editing
 
-1. **Advise, don't prescribe.** State the goal or property first, then list ways to get it. Do not require a tool, language, pipeline, or agent loop. No reporter/importer/verifier mandates, no Python mandates.
+1. **Advise, don't prescribe.** State the goal or property first, then list ways to get it. Do not require a tool, language, pipeline, or agent loop.
 2. **Source-CMS agnostic.** Nothing in `skill/` may assume a specific source CMS. Target-specific (Builder) knowledge belongs in `skill/builder-gotchas.md` and is labeled.
 3. **Few musts.** The only firm rules are the four safety rules in `skill/SKILL.md`. Do not add a new "must" without a written reason in `docs/decisions.md`. Prefer a recommendation with a reason.
-4. **Honest about evidence.** See "Evidence labels" below. Never state something about Builder's behavior as fact unless it is documented or observed, and say which.
+4. **Honest about evidence.** See "Evidence labels". Never state something about Builder's behavior as fact unless it is documented or observed, and say which.
 5. **No tool names in the skill core.** `skill/*.md` should work for any agent that can read files and chat. Tool- or connector-specific detail goes in clearly marked optional notes.
-6. **Prefer small and real.** Do not add process for its own sake. Each added question or checklist item should earn its place.
+6. **Written for the person doing the migration.** No assumptions about who is advising whom, no internal jargon, no references to a specific company's staff or process.
+7. **Prefer small and real.** Each added question or checklist item should earn its place.
 
 ## Evidence labels
 
@@ -40,19 +41,19 @@ When new evidence contradicts an old note, edit the note, keep the date, and rec
 
 ## Privacy and scrubbing
 
-Never commit customer data, credentials, real space or entry IDs, real customer names, or personal details, even in examples. Use placeholders like `<space-id>`. `scripts/check.sh` catches common cases but is not a guarantee. Read your own diff.
+Never commit real customer or company data, credentials, real space or entry IDs, real names, or personal details, even in examples. Use placeholders like `<space-id>`. `scripts/check.sh` catches common cases but is not a guarantee. Read your own diff. Working files from running the skill live in `migration-workspace/`, which is git-ignored.
 
 ## Where learning comes from
 
-- Real engagements: use `docs/engagement-retro-template.md` after each one, then fold the lessons into the skill and `CHANGELOG.md`.
-- Tests in a customer's space: record results as `observed` notes.
+- Real migrations: use `docs/engagement-retro-template.md` afterward, then fold the lessons into the skill and `CHANGELOG.md`.
+- Tests in a real space: record results as `observed` notes.
 - Open questions: keep them in `docs/open-questions.md`. When one is answered, move the answer into the skill and remove it from the list.
 
 ## Known gaps (see `docs/open-questions.md` for the working list)
 
 - Not tested in any agent other than the one that wrote it.
-- Not tested on a real customer engagement.
-- Localization, personalization and targeting beyond URL are described but never exercised.
+- Not tested on a real migration.
+- Localization, personalization, and targeting beyond URL are described but never exercised.
 - Connector versus Write API guidance is from one small space. Rate limits and throughput are unknown.
 - No worked example yet.
 - No reference implementation is included on purpose. If one is added, label it one way to do it, with its tested scale.
@@ -60,6 +61,6 @@ Never commit customer data, credentials, real space or entry IDs, real customer 
 ## Things not to do
 
 - Do not make the skill depend on a specific language, framework, or agent.
-- Do not copy material from private or customer-specific sources.
+- Do not copy material from private or organization-specific sources.
 - Do not turn recommendations into rules because it feels tidier.
 - Do not remove a caveat because a claim sounds obviously right.

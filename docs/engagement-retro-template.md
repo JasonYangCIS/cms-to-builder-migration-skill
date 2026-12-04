@@ -1,6 +1,6 @@
 # Engagement retro template
 
-Fill this in after a real migration or pilot, then fold the lessons into the skill. Remove customer names and identifiers before saving. Use placeholders.
+Fill this in after a real migration or pilot, then fold the lessons into the skill. Remove company names and identifiers before saving. Use placeholders.
 
 ## Context
 - Source CMS type and rough size (entries, content types, locales):
@@ -20,7 +20,7 @@ Fill this in after a real migration or pilot, then fold the lessons into the ski
 For each: what happened, the setup, the date, and how to reproduce.
 -
 
-## What surprised the customer late
+## What surprised you late
 -
 
 ## Decisions that were hard to make, and why

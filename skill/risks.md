@@ -1,6 +1,6 @@
 # Risk rating and decision log
 
-Rate each area after discovery, then revisit at every gate. These starting ratings are typical, not measured. Adjust them from what the customer says.
+Rate each area after discovery, then revisit at every gate. These starting ratings are typical, not measured. Adjust them from your own answers.
 
 | Area | Typical risk | What raises it |
 | --- | --- | --- |

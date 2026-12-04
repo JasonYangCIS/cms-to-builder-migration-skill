@@ -8,7 +8,7 @@ Record, per row: Answer, Owner, Status (not asked, answered, blocked, not applic
 
 | Question | Why it matters | Decision needed |
 | --- | --- | --- |
-| Which CMS, and how can we read it: API, export file, database dump, or rendered HTML? | Sets how content is extracted. | Read method and credentials owner |
+| Which CMS, and how can the content be read: API, export file, database dump, or rendered HTML? | Sets how content is extracted. | Read method and credentials owner |
 | Is access strictly read-only? | Keeps the source safe. | Scoped, revocable access |
 | Entries per content type, and how much is dead or duplicate? | Often 30 to 60 percent should not move. | What to cut first |
 | Is content structured types or HTML blobs? | Blobs mean parsing, not mapping. | Parsing approach |

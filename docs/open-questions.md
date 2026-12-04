@@ -11,18 +11,18 @@ Working list. When one is answered, move the answer into the skill (with an evid
 - Field coverage for assets and references through each path.
 - Localization: how it works when enabled, and whether per-field or per-entry locales suit migrations better.
 - Which targeting attributes beyond URL and device can be set programmatically.
-- Whether the page model's SEO fields (canonical, Open Graph, noindex) can be added by customers.
+- Whether the page model's SEO fields (canonical, Open Graph, noindex) can be added by a space owner.
 
 ## Skill quality
 
 - Does the interview work in agents other than the one that wrote it? Which ones read the skill format natively?
 - Does the interview need follow-up questions to be useful, or can it run from the files alone?
 - Are the starting risk ratings right? They are typical guesses and have not been checked against engagements.
-- What is the shortest version of the questionnaire a customer will actually complete?
+- What is the shortest version of the questionnaire a team will actually complete?
 - Is one `SKILL.md` enough, or should sizing and planning be separate skills?
 
 ## Scope
 
 - Should a worked example per source type (structured CMS, HTML-blob CMS) be added?
 - Is a reference implementation worth adding, and at what tested scale?
-- Should there be a customer-facing short guide separate from the internal material?
+- Should there be a one-page quick start separate from the full questionnaire?

@@ -1,6 +1,6 @@
 # Builder-specific notes
 
-These apply when the target is Builder.io. Each note is an observation from a small sandbox space, not a documented guarantee. Confirm in the customer's own space with a one-entry test before relying on it.
+These apply when the target is Builder.io. Each note is an observation from a small sandbox space, not a documented guarantee. Confirm in your own space with a one-entry test before relying on it.
 
 ## URL targeting is separate from the URL field
 
@@ -34,7 +34,7 @@ These apply when the target is Builder.io. Each note is an observation from a sm
 
 - Small or exploratory work and exceptions fit the connector. Large or repeatable runs fit the API. Mixing them is common.
 - Whichever is used, write both the URL and the targeting rule, and read back to confirm.
-- Test one entry on each path in the customer's space. Rate limits, throughput, and field coverage (assets, references) are not established here.
+- Test one entry on each path in your own space. Rate limits, throughput, and field coverage (assets, references) are not established here.
 
 ## Other things to confirm in the space
 
