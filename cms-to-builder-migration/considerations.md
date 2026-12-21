@@ -31,7 +31,7 @@ Walk each area before the pilot and again before cutover. Tick an item only when
 ## Scale and reliability
 - [ ] Rate limits on both sides, and a realistic run window.
 - [ ] Safe reruns: a crash must not create duplicates.
-- [ ] Unknown outcomes: after a timed-out create, look the entry up before recreating it.
+- [ ] Unknown outcomes: after a timed-out create, look the entry up before recreating it. A repeated create call makes a new entry each time, per the Builder docs.
 - [ ] A record of what is done, in progress, and failed, so a run can resume.
 - [ ] Back-out plan, including how stray drafts are cleaned up.
 - [ ] Concurrency: two operators or two runs touching the same entry.
@@ -60,6 +60,7 @@ Walk each area before the pilot and again before cutover. Tick an item only when
 
 ## Integrations
 - [ ] Webhooks, preview environments, search indexing, analytics tags, and A/B tools tied to the old CMS.
+- [ ] Builder webhooks: Write API calls trigger them by default. Decide whether bulk writes should fire rebuilds and notifications, and who is told. (documented, see `builder-gotchas.md`)
 - [ ] Commerce, CRM, and personalization integrations, including IDs that embedded content refers to.
 - [ ] Build and deploy pipelines, and CDN or cache invalidation.
 - [ ] Third parties that fetch content from the old system.

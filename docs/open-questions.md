@@ -4,14 +4,18 @@ Working list. When one is answered, move the answer into the skill (with an evid
 
 ## Builder behavior to confirm
 
-- How does Builder break ties between two published pages with identical targeting and the same URL?
-- Why did a Write API update with only the URL field get ignored, while the content connector applied the same change? Is it documented?
+- REVISIT: the `observed` notes in `builder-gotchas.md` (URL targeting, same-URL pages, connector versus Write API) have no recorded date or setup. Added as "not recorded" on 2026-12-21. Either recover the details from the original pilot, or re-run the key tests (create a page with and without a `query` rule, update only the URL, read back) in a sandbox space, then add the date and setup to each note. Running the skill on a real migration today is also a chance to re-observe these.
+- How does Builder break ties between two published pages with identical targeting and the same URL? Start with the priority section of the Scheduling docs page, which has not been read yet.
+- Why did a Write API update with only the URL field get ignored, while the content connector applied the same change? The Write API docs do not mention a URL field or say whether PATCH accepts `query`, so it is undocumented. Ask Builder, or test PATCH with and without `query`.
 - Can the Write API set targeting at create time reliably? What does an empty rule list mean for serving?
-- Rate limits and throughput for the Write API and the content connector at hundreds or thousands of entries.
+- Rate limits and throughput for the Write API and the content connector at hundreds or thousands of entries. The Write API docs state no limits and no batch endpoint, so measure it.
 - Field coverage for assets and references through each path.
-- Localization: how it works when enabled, and whether per-field or per-entry locales suit migrations better.
+- Localization: the approaches are documented (inline versus whole entry). Still open: the stored JSON shape of localized fields, how to write them through the Write API, and which approach suits migrations better.
 - Which targeting attributes beyond URL and device can be set programmatically.
 - Whether the page model's SEO fields (canonical, Open Graph, noindex) can be added by a space owner.
+
+- Does `Copy to another space` carry drafts, published state, and references? Does Builder Agent's CSV import handle references, assets, or rich text? The docs do not say.
+- What is the default for `published` when it is omitted on create? Does PATCH merge `data` or replace it?
 
 ## Skill quality
 

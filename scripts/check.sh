@@ -2,11 +2,14 @@
 # Scan tracked-to-be files for things that must not be committed:
 # credentials, long hex IDs (typical of space/entry IDs), email addresses, .env files.
 # Exit 1 if anything is found.
+# Not covered: the git-ignored migration-workspace/ folder (it is meant to hold
+# real answers), and any other repo you copied the skill into. In an app repo,
+# review your own diff before committing.
 set -u
 cd "$(dirname "$0")/.."
 
 fail=0
-files=$(find . -type f -not -path './.git/*' -not -name 'check.sh')
+files=$(find . -type f -not -path './.git/*' -not -path './migration-workspace/*' -not -name 'check.sh')
 
 report() { echo "FOUND $1:"; echo "$2" | sed 's/^/  /'; fail=1; }
 

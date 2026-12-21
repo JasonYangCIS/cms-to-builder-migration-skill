@@ -13,6 +13,10 @@ It advises. It does not require any tool, language, or pipeline, so it fits a on
 
 Do not paste credentials or customer data into a conversation with an agent.
 
+If your agent is connected to the Builder MCP server, it can also create models and sample entries in a sandbox space, so you can test your data structure before writing a migration script. See `cms-to-builder-migration/builder-mcp.md`.
+
+**Best results: run it from the repo of the app that renders your Builder content**, especially if that app already has Builder set up and custom components registered. The agent can then read your components, routing, and redirects and pre-fill parts of the interview, instead of asking you for them. You can still run it from this repo on its own, for example when there is no app yet. See "Running it from your app repo" below.
+
 ## Installing it into another repo
 
 Everything the skill needs is in the `cms-to-builder-migration/` folder. To use it in a repo that already has its own skills, copy that whole folder in as its own folder. For Claude Code, that is `.claude/skills/cms-to-builder-migration/`. Do not merge its files into a folder that already holds another skill. The entry file must stay named `SKILL.md`, because that is the name agents look for. Skills are found by folder, so it will not clash with a `SKILL.md` you already have elsewhere.
@@ -25,7 +29,7 @@ If you run the skill from your application's repo, the agent can read your code 
 - The agent will read your code. It is told never to open `.env` or other secret files, but check your own setup before you run it on sensitive code.
 - `migration-workspace/` must be git-ignored in your app repo too. Add it to that repo's `.gitignore`.
 - Code shows what your app does, not what is in your Builder space. The agent will ask you to confirm anything it found.
-- It is optional. The skill works without app code.
+- It is optional. The skill works without app code. We expect it to save time and sharpen the component mapping when the app already uses Builder, but that is a design expectation, not yet tested on a real app repo.
 
 ## What is in it
 
@@ -33,6 +37,8 @@ If you run the skill from your application's repo, the agent can read your code 
 | --- | --- |
 | `cms-to-builder-migration/SKILL.md` | The entry point an agent follows: interview, size, plan, review |
 | `cms-to-builder-migration/code-context.md` | Optional: what to read from your app's code, and what the code cannot tell you |
+| `cms-to-builder-migration/source-access.md` | How to read the source safely (API, MCP, export, dump, crawl) and where source data goes |
+| `cms-to-builder-migration/builder-mcp.md` | Optional: test your data structure in a sandbox with an agent and the Builder MCP before the pilot |
 | `cms-to-builder-migration/questionnaire.md` | Discovery questions, with why each matters and the decision it needs |
 | `cms-to-builder-migration/playbook.md` | Phases, gates, and the properties each phase should have |
 | `cms-to-builder-migration/considerations.md` | Checklists by area |
@@ -44,10 +50,11 @@ If you run the skill from your application's repo, the agent can read your code 
 
 ## Firm rules
 
-1. Nothing is published without an explicit human decision.
+1. Nothing is published, archived, overwritten, or deleted in the target without an explicit human decision. The source is read-only.
 2. The mapping is approved by a person who has read it.
 3. Production is not touched until a pilot is reviewed and there is a rollback story.
 4. Credentials are scoped, and revoked when done.
+5. Never read or print secrets, and never ask the user to paste credentials or customer data into the conversation. Refer to credentials by name only.
 
 Everything else is a recommendation. You can choose differently if you understand why.
 

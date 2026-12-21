@@ -12,7 +12,7 @@ Audience: the people running a migration, and the agents helping them. Write for
 
 1. **Advise, don't prescribe.** State the goal or property first, then list ways to get it. Do not require a tool, language, pipeline, or agent loop.
 2. **Source-CMS agnostic.** Nothing in `cms-to-builder-migration/` may assume a specific source CMS. Target-specific (Builder) knowledge belongs in `cms-to-builder-migration/builder-gotchas.md` and is labeled.
-3. **Few musts.** The only firm rules are the four safety rules in `cms-to-builder-migration/SKILL.md`. Do not add a new "must" without a written reason in `docs/decisions.md`. Prefer a recommendation with a reason.
+3. **Few musts.** The only firm rules are the five safety rules in `cms-to-builder-migration/SKILL.md`. Do not add a new "must" without a written reason in `docs/decisions.md`. Prefer a recommendation with a reason.
 4. **Honest about evidence.** See "Evidence labels". Never state something about Builder's behavior as fact unless it is documented or observed, and say which.
 5. **No tool names in the skill core.** `cms-to-builder-migration/*.md` should work for any agent that can read files and chat. Tool- or connector-specific detail goes in clearly marked optional notes.
 6. **Written for the person doing the migration.** No assumptions about who is advising whom, no internal jargon, no references to a specific company's staff or process.
