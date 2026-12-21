@@ -41,6 +41,7 @@ Walk each area before the pilot and again before cutover. Tick an item only when
 - [ ] Check how content is served, not only what is stored. A page can hold the right URL field and still not be served at that URL.
 - [ ] Sampling plan: how many entries per type a human reviews, and who.
 - [ ] Visual comparison for key templates.
+- [ ] Long text and rich text: read back and diff, not only spot-check.
 - [ ] Acceptance criteria written before the pilot.
 - [ ] Edge-case content: collect the strangest five percent of real content early.
 
@@ -70,6 +71,7 @@ Walk each area before the pilot and again before cutover. Tick an item only when
 - [ ] A hypercare window with a named contact, and a list of what will not be fixed.
 - [ ] Decommissioning the old CMS and archiving what it held.
 - [ ] Cleaning up migration leftovers: test pages, fixtures, stray drafts.
+- [ ] A tracker for follow-ups that are not migration: site code, launch tasks, cleanup, accepted losses, and checks on the deployed site.
 
 ## Most often forgotten
 - Redirects and internal links, the most common cause of an SEO drop.

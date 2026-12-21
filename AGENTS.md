@@ -52,7 +52,7 @@ Never commit real customer or company data, credentials, real space or entry IDs
 ## Known gaps (see `docs/open-questions.md` for the working list)
 
 - Not tested in any agent other than the one that wrote it.
-- Not tested on a real migration.
+- Run on one real migration only (one source, one space, one operator). Other sources, locales, and larger scale are untested.
 - Localization, personalization, and targeting beyond URL are described but never exercised.
 - Connector versus Write API guidance is from one small space. Rate limits and throughput are unknown.
 - The code-context step (`cms-to-builder-migration/code-context.md`) is untested on a real app repo.

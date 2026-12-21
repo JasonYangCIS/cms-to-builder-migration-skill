@@ -4,6 +4,7 @@ Working list. When one is answered, move the answer into the skill (with an evid
 
 ## Builder behavior to confirm
 
+- A real run (2026-12-21, reported) gave dated observations on MCP behavior, now in `builder-mcp.md`. They are not reproduced, so the REVISIT item below is only partly closed.
 - REVISIT: the `observed` notes in `builder-gotchas.md` (URL targeting, same-URL pages, connector versus Write API) have no recorded date or setup. Added as "not recorded" on 2026-12-21. Either recover the details from the original pilot, or re-run the key tests (create a page with and without a `query` rule, update only the URL, read back) in a sandbox space, then add the date and setup to each note. Running the skill on a real migration today is also a chance to re-observe these.
 - How does Builder break ties between two published pages with identical targeting and the same URL? Start with the priority section of the Scheduling docs page, which has not been read yet.
 - Why did a Write API update with only the URL field get ignored, while the content connector applied the same change? The Write API docs do not mention a URL field or say whether PATCH accepts `query`, so it is undocumented. Ask Builder, or test PATCH with and without `query`.
@@ -16,6 +17,11 @@ Working list. When one is answered, move the answer into the skill (with an evid
 
 - Does `Copy to another space` carry drafts, published state, and references? Does Builder Agent's CSV import handle references, assets, or rich text? The docs do not say.
 - What is the default for `published` when it is omitted on create? Does PATCH merge `data` or replace it?
+
+- Is there any way to publish, archive, or delete through the MCP or a supported API without recreating entries? None was exposed in the run.
+- Why was an explicit URL targeting rule rejected on create for page-kind models through the MCP, while an earlier note said a separate targeting input worked? Different tool, model kind, or version?
+- What is the JSON shape of a reference field, a list of references, and rich text in a Text block? The run had to guess.
+- How does a space learn about components added in code, and why did a space list them only after the deployed site was opened in the editor?
 
 ## Skill quality
 

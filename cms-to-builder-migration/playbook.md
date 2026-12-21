@@ -10,7 +10,7 @@ Run the phases in order. Do not start the next phase until the gate is signed by
 | 3. Pilot | One content type, around 10 entries, into a sandbox. | The result is checked independently and a human has reviewed samples. Stop and wait for review. | Pilot reviewer |
 | 4. Waves | Run in growing batches (for example 10, then 100, then the rest) with a review between waves. | Each wave is checked, and failures are grouped by cause and fixed once. | Project lead |
 | 5. Reconcile | Rewrite links and references, then check redirects and SEO fields. | No unresolved references. Redirect map reviewed. | SEO owner |
-| 6. Cutover | Choose winners for same-URL pages, then publish. This is a separate decision. | Go or no-go recorded, with a rollback plan. | Publish authority |
+| 6. Cutover | Choose winners for same-URL pages, then publish. This is a separate decision. If your tools cannot publish, record who publishes and how (the editor, or recreating entries as published), and who archives leftover drafts. | Go or no-go recorded, with a rollback plan. | Publish authority |
 
 ## Properties every phase should have
 

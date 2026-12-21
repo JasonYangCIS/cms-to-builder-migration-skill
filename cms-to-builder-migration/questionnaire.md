@@ -15,6 +15,7 @@ Record, per row: Answer, Owner, Status (not asked, answered, blocked, not applic
 | Published only, or drafts too? | May need a preview credential. | Draft scope |
 | How is rich text stored, and which embeds and custom marks exist? | The main place fidelity is lost. | What degrades, and who accepts it |
 | Is content still changing during the migration? | Needs a freeze or a delta plan. | Freeze date or sync approach |
+| For each content type, which fields are kept, dropped, or transformed? | Asking field by field during the run is slow, and dropped fields should be a recorded decision. | A keep, drop, or transform table, approved with the mapping |
 
 ## Target Builder space and content model
 
@@ -24,7 +25,9 @@ Record, per row: Answer, Owner, Status (not asked, answered, blocked, not applic
 | Which page, section, data, and symbol models and registered components exist? | Content that needs a missing component cannot render. | What to build first |
 | Can new models be created, or must content map onto existing ones? | Changes scope and ownership. | Who may create models |
 | Which existing pages could collide with migrated URLs? | Same-URL pages need an explicit winner at publish time. | URL collision policy |
-| Assets: keep in place or move into Builder? | Affects hot-linked URLs and de-duplication. | Asset approach |
+| Assets: keep in place or move into Builder? If moved, how are they uploaded and de-duplicated? | Affects hot-linked URLs and de-duplication. | Asset approach and upload method |
+| Does the app already have routes, templates, and registered components for the new content types? Does any starter page or catch-all route shadow the new routes? | Content cannot render without them. In one run a layout mounting another model caused an editor mismatch. | What to build or fix first, and who |
+| Should content be imported as drafts, or published when it was published in the source? | Tools may only create drafts, and publishing later may leave duplicates behind. | Publish policy per source status, and who approves it |
 | Is the content flat and small enough (for example a CSV of blog posts) for Builder's built-in import to do the job? | It may remove the need for scripting. It does not cover rich text, references, assets, or locales as far as the docs say. | Built-in import, or a scripted path |
 
 ## Localization

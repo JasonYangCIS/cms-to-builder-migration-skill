@@ -10,14 +10,16 @@ Not every unknown is open. Where the docs are silent, this file says so. Silent 
 - In testing, a page created through the Write API without a `query` rule had an empty rule list, so it had no URL targeting.
 - An update that sent only the URL field was ignored by the Write API. Sending the URL field and the `query` rule together changed both.
 - Through the content connector, updating only the URL field changed that field and left the targeting rule unchanged. Setting the targeting rule needs the separate `targeting` input.
-- Practical rule: set both, then read the entry back and check both.
+- A later run (`observed`, 2026-12-21, one space, Builder MCP, page-kind model, reported not reproduced) found the opposite on create: setting the URL in the entry data created the targeting rule automatically, and passing a URL targeting rule explicitly was rejected. The two notes may reflect different tools, model kinds, or versions. Test which applies to your path.
+- Practical rule: set both where the path allows it, then read the entry back and check both.
 - Verification should check the targeting rule, not only the stored URL, so a page that would not be served is caught.
 
 ## Same-URL pages
 
 - More than one entry can share a URL. Builder decides which one serves by targeting and priority. (`unverified`: no label in the first draft, and the docs pages read on 2026-12-21 do not state the priority rules. Test it.)
 - Drafts are not served, so a draft at an existing URL does not change the live site. (`unverified`: no label in the first draft, and the docs pages read do not say. Confirm in your space before relying on it for cutover.)
-- Before publishing a page that shares a URL, choose the winner: archive the old page, or set targeting or priority.
+- Before publishing a page that shares a URL, choose the winner: archive the old page, or set targeting or priority. Archiving changes live content, so it needs an explicit human decision (firm rule 1).
+- A real run (`observed`, 2026-12-21, reported not reproduced) recreated entries as published because the tools could not publish a draft. That left old drafts at the same URL until they were archived by hand. No same-URL collision occurred, because an existing published page was checked first.
 - Unverified: how Builder breaks ties between two published pages with identical targeting. Test it.
 - Decide a collision policy up front (block, allow drafts at the same URL, or rename). Two different source entries should not both be created at one URL by accident.
 

@@ -26,6 +26,7 @@ Rule 1 says the source is read-only. Ways to get that:
 
 - Use a credential that cannot write: a delivery or read-only token, or a role without edit rights.
 - If an MCP server or connector reads the source, list the tools it exposes. If any can create, update, delete, or publish, either use a credential that cannot do those things, or tell the agent which tools it must not call. Prefer enforcing it in the credential, because an instruction can be ignored.
+- In one run (`observed`, 2026-12-21, one source, reported not reproduced), the source MCP exposed write tools and the credential was not read-only. Writes were blocked only by deny rules in the agent's local settings, which took dozens of rules. That held, but it depends on the rules being complete. If you cannot get a read-only credential, list every write tool, block each one, and log it as a risk against rules 1 and 4.
 - Record the credential's name and owner in `answers.md`. Never the value.
 
 ## What to record about the source
@@ -34,6 +35,7 @@ Add these to `migration-workspace/answers.md` with the read method:
 
 - What the reader can and cannot see: drafts, preview content, archived entries, locales, assets, version history.
 - Limits: page size, rate limits, size caps, and whether results are truncated.
+- Page size defaults. In one run the reader returned 10 per page and the source had 24 content types, so a first list looked complete when it was not.
 - A count you checked a second way. An agent listing entries page by page can undercount without saying so. Compare its totals with the source's own count.
 - An identifier for each source entry. Keep it on the migrated entry (a field, a tag, or a manifest) so a rerun does not create duplicates, and so redirect and reference maps can be built.
 

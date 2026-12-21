@@ -47,7 +47,17 @@ The same connection can write the pilot entries, which suits small and explorato
 - Whether the Write API behaves the same way. Earlier notes found the connector and the Write API differ (see `builder-gotchas.md`). Repeat one entry through your real migration path before the pilot.
 - How things look to a visitor on the live site.
 
-## Things to know about the tools (`observed`, one session, 2026-12-21)
+## Limits seen in one real run (`observed`, 2026-12-21, one space, one working day, Contentful to Builder with the Builder MCP and Upload API. Reported by the agent that ran it and not reproduced.)
 
-- The tools available to one agent session covered listing and reading models and content, creating and updating models, creating and updating content, searching assets, and reading registered components, locales, and templates. They had no delete operation for models or entries. Plan cleanup by archiving or deleting in the Builder UI, or through the Write API. Check what your own connection offers.
-- Tool names and behavior change. `unverified`: field type coverage when creating models, and how block-structured content is written. Test with one entry first.
+- Content creation makes drafts. The update tool could not change publish status, no publish tool was exposed, and a publish option on the source-edit tool did not publish a draft. The workaround, used only on the user's explicit instruction, was to recreate each entry as published. That leaves the old drafts behind, to be archived by hand. Decide before cutover who publishes, how, and who archives the leftovers.
+- No delete or archive tool for entries, models, or assets. Clean up test objects in the Builder UI.
+- For page-kind models, setting the URL in the entry data created the URL targeting rule automatically, and an explicitly passed URL targeting rule was rejected. Read back to confirm. This differs from the earlier connector note in `builder-gotchas.md`.
+- Writing block content through the source-edit tool failed with a parse error unless the content was wrapped as a full component (`export default function MyComponent(props) { return (<div _id="0">...</div>); }`).
+- Reading drafts needed the entry id inside the query plus an include-unpublished option. Queries with `$in` or a regex on id or URL were unreliable, so read entries one by one.
+- Registered components: an unfiltered list was trimmed, which led to a wrong "missing" conclusion until the list was filtered by name. A component added in code was not registered in the space until the deployed site was opened in the editor.
+- The schema read did not show a model's preview URL, but the model update tool accepted one.
+- The editor showed "Model Name Mismatch" on page entries because the site's layout always mounted a second content block for a different model. That was a site code problem, not a content problem. Check the layout.
+- The Upload API worked with a private key as a bearer token, loaded from the environment and never printed. Uploads were de-duplicated by asset name using asset search.
+- Long rich text could only be spot-checked. Read back and diff it where you can.
+- Earlier session note (2026-12-21, one session): the tool list had no delete operation. The run above agrees. Check what your own connection offers.
+- `unverified`: field type coverage when creating models.

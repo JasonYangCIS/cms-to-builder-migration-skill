@@ -38,6 +38,7 @@ If you run the skill from your application's repo, the agent can read your code 
 | `cms-to-builder-migration/SKILL.md` | The entry point an agent follows: interview, size, plan, review |
 | `cms-to-builder-migration/code-context.md` | Optional: what to read from your app's code, and what the code cannot tell you |
 | `cms-to-builder-migration/source-access.md` | How to read the source safely (API, MCP, export, dump, crawl) and where source data goes |
+| `cms-to-builder-migration/post-migration-template.md` | A tracker for follow-up work after the migration: site code, cleanup, accepted losses, checks on the deployed site |
 | `cms-to-builder-migration/builder-mcp.md` | Optional: test your data structure in a sandbox with an agent and the Builder MCP before the pilot |
 | `cms-to-builder-migration/questionnaire.md` | Discovery questions, with why each matters and the decision it needs |
 | `cms-to-builder-migration/playbook.md` | Phases, gates, and the properties each phase should have |
@@ -52,7 +53,7 @@ If you run the skill from your application's repo, the agent can read your code 
 
 1. Nothing is published, archived, overwritten, or deleted in the target without an explicit human decision. The source is read-only.
 2. The mapping is approved by a person who has read it.
-3. Production is not touched until a pilot is reviewed and there is a rollback story.
+3. Nothing goes live to visitors until a pilot has been reviewed and there is a rollback story.
 4. Credentials are scoped, and revoked when done.
 5. Never read or print secrets, and never ask the user to paste credentials or customer data into the conversation. Refer to credentials by name only.
 
@@ -60,7 +61,7 @@ Everything else is a recommendation. You can choose differently if you understan
 
 ## Status
 
-First draft. It has not been tested in more than one agent or on a real migration. The Builder notes come from one small sandbox space, so confirm them in yours before relying on them.
+Early draft. It has been run once on a real migration (Contentful to Builder, one working day, one operator, one space). It has not been tested in more than one agent. The Builder notes come from that run and one small sandbox space, so confirm them in yours before relying on them.
 
 ## Improving it
 

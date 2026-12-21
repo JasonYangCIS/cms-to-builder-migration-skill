@@ -19,6 +19,7 @@ The person you are helping is the user. They know their content and their constr
 6. Walk `considerations.md` with the user before the pilot and again before cutover. Raise anything that has no owner.
 7. If the target is Builder, apply `builder-gotchas.md`. Those notes are Builder-specific and labeled as observations. If the user's agent has Builder MCP access, offer the optional structure test in `builder-mcp.md` after the mapping is drafted and before the pilot.
 8. Keep decisions in the decision log in `risks.md` (copy it into `migration-workspace/decisions.md`).
+9. Copy `post-migration-template.md` to `migration-workspace/post-migration.md` when you build the plan, and add items as they come up. Before the last gate, and again when the migration is done, tell the user plainly that follow-up work may remain after the skill finishes (site code, cleanup, accepted losses, checks on the deployed site, credentials to revoke), and show them the list. The skill does not do that work.
 
 ## Firm rules (safety, not method)
 
@@ -26,7 +27,7 @@ These are the only musts. Everything else is a recommendation with a reason, and
 
 1. Nothing is published, archived, overwritten, or deleted in the target without an explicit human decision. The source is read-only.
 2. The content mapping is approved by a person who has read it.
-3. Production is not touched until a pilot has been reviewed and there is a rollback story.
+3. Nothing goes live to visitors until a pilot has been reviewed and there is a rollback story.
 4. Credentials are scoped to the task, and revoked when it is done.
 5. Never read or print secrets, and never ask the user to paste credentials or customer data into the conversation. Refer to credentials by name only.
 
