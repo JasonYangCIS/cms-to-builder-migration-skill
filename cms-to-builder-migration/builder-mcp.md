@@ -41,6 +41,18 @@ The same connection can write the pilot entries, which suits small and explorato
 - An agent doing one call per entry is slow and has no built-in log. Keep your own record of what was written, when, and the source ID of each entry, in `migration-workspace/`. Check for an existing entry before retrying a create that timed out, because a retry can duplicate it.
 - For waves and large runs, the Write API from a script is likely a better fit. Throughput through the MCP at volume is untested. Before choosing, run one entry through each path in your own space and compare the stored result.
 
+## Data shapes seen in one real run (`observed`, 2026-12-21, one space, one source, reported by the agent that ran it, not reproduced)
+
+Values are placeholders. Check each against your own space with one entry.
+
+- A reference field on a page-kind model:
+  `{"author":{"@type":"@builder.io/core:Reference","id":"<entry-id>","model":"<model-name>"}}`
+- A list of references: a list of objects, each wrapping a reference of the same shape, for example `"categories":[{"category":{"@type":"@builder.io/core:Reference","id":"<entry-id>","model":"<model-name>"}}]`.
+- Rich text went into Builder's built-in Text block as HTML. Rich text from the source's node format was converted by hand: heading levels to `<h1>` to `<h6>`, paragraphs to `<p>`, bold and code marks to `<strong>` and `<code>`, and `&` escaped as `&amp;`. Embedded entries and assets did not occur in this content, so they are untested.
+- Block content is written as a full component, with an `_id` on each element and values passed as props. Lists of rows went in as lists of objects, for example `rows={[{"cells":[{"value":"<v>"}]}]}`.
+- An asset upload: `POST https://builder.io/api/v1/upload?name=<stable-name>` with the private key as a bearer token, the file as the raw body, and a content type taken from the source asset (not the file name). The response holds a CDN URL. Using the name as a de-dup key (search assets by name first) worked.
+- Keep the source entry's ID on every migrated entry (a custom field), plus manifests of old-to-new IDs. This made recreating entries as published safe, because references could be re-mapped.
+
 ## What it cannot tell you
 
 - Throughput, rate limits, or behavior at volume.

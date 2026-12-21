@@ -15,7 +15,7 @@ Do not paste credentials or customer data into a conversation with an agent.
 
 If your agent is connected to the Builder MCP server, it can also create models and sample entries in a sandbox space, so you can test your data structure before writing a migration script. See `cms-to-builder-migration/builder-mcp.md`.
 
-**Best results: run it from the repo of the app that renders your Builder content**, especially if that app already has Builder set up and custom components registered. The agent can then read your components, routing, and redirects and pre-fill parts of the interview, instead of asking you for them. You can still run it from this repo on its own, for example when there is no app yet. See "Running it from your app repo" below.
+**Best results: run it from the repo of the app that renders your Builder content**, especially if that app already has Builder set up and custom components registered. The agent can then read your components, routing, and redirects and pre-fill parts of the interview, instead of asking you for them. You can still run it from this repo on its own, for example when there is no app yet. See "Running it from your app repo" below. In the first real run, starting from an app repo that already had Builder set up and 12 registered components let the agent see what was built and which data shapes the content had to map to. That is the run's own opinion from one migration, not a measurement.
 
 ## Installing it into another repo
 
@@ -29,7 +29,7 @@ If you run the skill from your application's repo, the agent can read your code 
 - The agent will read your code. It is told never to open `.env` or other secret files, but check your own setup before you run it on sensitive code.
 - `migration-workspace/` must be git-ignored in your app repo too. Add it to that repo's `.gitignore`.
 - Code shows what your app does, not what is in your Builder space. The agent will ask you to confirm anything it found.
-- It is optional. The skill works without app code. We expect it to save time and sharpen the component mapping when the app already uses Builder, but that is a design expectation, not yet tested on a real app repo.
+- It is optional. The skill works without app code. In one real run, an app repo that already had Builder and registered components sped up the mapping, because existing components decided most of it (opinion, one run, not measured). Without registered components, expect to build components and make design decisions before the pilot.
 
 ## What is in it
 

@@ -20,7 +20,7 @@ Working list. When one is answered, move the answer into the skill (with an evid
 
 - Is there any way to publish, archive, or delete through the MCP or a supported API without recreating entries? None was exposed in the run.
 - Why was an explicit URL targeting rule rejected on create for page-kind models through the MCP, while an earlier note said a separate targeting input worked? Different tool, model kind, or version?
-- What is the JSON shape of a reference field, a list of references, and rich text in a Text block? The run had to guess.
+- What is the stored JSON shape of localized fields, and of rich text with embedded entries or assets? Neither was exercised.
 - How does a space learn about components added in code, and why did a space list them only after the deployed site was opened in the editor?
 
 ## Skill quality
