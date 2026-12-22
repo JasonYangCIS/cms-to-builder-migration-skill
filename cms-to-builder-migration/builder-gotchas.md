@@ -16,11 +16,11 @@ Not every unknown is open. Where the docs are silent, this file says so. Silent 
 
 ## Same-URL pages
 
-- More than one entry can share a URL. Builder decides which one serves by targeting and priority. (`unverified`: no label in the first draft, and the docs pages read on 2026-12-21 do not state the priority rules. Test it.)
-- Drafts are not served, so a draft at an existing URL does not change the live site. (`unverified`: no label in the first draft, and the docs pages read do not say. Confirm in your space before relying on it for cutover.)
+- More than one entry can share a URL. `documented` (read 2026-12-22): an entry is served only if it is published, any schedule includes the current time, and its targeting is met. If more than one published entry meets those, Builder serves the one higher in the Content list. Priority is the list's default sort order, and a custom sort you apply to view the list does not change it. Two published entries with identical targeting and scheduling resolve to the first in the list. ([scheduling](https://www.builder.io/c/docs/scheduling), [managing content](https://www.builder.io/c/docs/managing-content))
+- Changing priority is described as a drag-and-drop in the default list view, and needs the "Reprioritize content" permission. The docs do not mention any way to set it through the Write API or the MCP, or where an entry created through the API lands in the list. `unverified`: test where an API-created entry lands before relying on order. Choosing the winner by archiving the other entry is explicit and does not depend on order, but needs a human decision (firm rule 1).
+- Drafts are not served, so a draft at an existing URL does not change the live site. This is implied, not stated: the docs say only that an entry "must be published", and never use the word draft. (`unverified`: confirm in your space before relying on it for cutover.)
 - Before publishing a page that shares a URL, choose the winner: archive the old page, or set targeting or priority. Archiving changes live content, so it needs an explicit human decision (firm rule 1).
 - A real run (`observed`, 2026-12-21, reported not reproduced) recreated entries as published because the tools could not publish a draft. That left old drafts at the same URL until they were archived by hand. No same-URL collision occurred, because an existing published page was checked first.
-- Unverified: how Builder breaks ties between two published pages with identical targeting. Test it.
 - Decide a collision policy up front (block, allow drafts at the same URL, or rename). Two different source entries should not both be created at one URL by accident.
 
 ## Content connector versus the Write API

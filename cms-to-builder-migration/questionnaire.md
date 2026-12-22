@@ -58,7 +58,7 @@ Rows marked ★ are the core questions: enough to plan a light migration. The st
 | ★ Which targeting does the source use: device, URL, audience, geography, A/B tests, schedules? | Anything beyond URL targeting needs its own pilot. | In scope now, or rebuilt later |
 | Which custom targeting attributes exist in the space, and which must be created? | Rules cannot use attributes that do not exist. | Attribute list |
 | Which customer data platforms or personalization tools does the team normally integrate with, and which rules depend on one? | Adds an integration dependency, and the team may plan one even if the source has none. Check the app repo for existing integrations, then confirm with the user. | Integration owner |
-| How is priority decided when several entries match one URL? | Needs an explicit winner before publishing. | Priority or archive rule |
+| How is priority decided when several entries match one URL? | Builder serves the published entry higher in the Content list, and list order is changed by hand in the editor (`builder-gotchas.md`). Needs an explicit winner before publishing. | Priority or archive rule |
 | Any start and end dates or recurrence on content? | Must carry over or be dropped on purpose. | Schedule handling |
 
 ## URLs and SEO

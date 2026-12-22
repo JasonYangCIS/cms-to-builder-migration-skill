@@ -4,7 +4,7 @@ Newest first, grouped by version. The version rules are in `AGENTS.md`. One line
 
 ## Unreleased
 
-Nothing yet.
+- Recorded how Builder picks between several published entries at one URL as `documented`: it must be published, schedule and targeting must match, then the entry higher in the Content list wins, by default sort order only, changed by a drag in the editor with the Reprioritize content permission. Kept as `unverified`: where API-created entries land in the list, the scope of priority, and that drafts are never served. Updated the questionnaire row and `docs/open-questions.md`. Why: the Scheduling and Managing content pages had not been read, and the maintainer confirmed the higher-priority-wins behavior. Evidence: Builder docs read 2026-12-22.
 
 ## 0.1.0 (2026-12-21)
 
