@@ -4,7 +4,7 @@ Newest first, grouped by version. The version rules are in `AGENTS.md`. One line
 
 ## Unreleased
 
-Nothing yet.
+- Shortened `README.md` to what a person needs to decide and start (action-oriented opening, six-bullet outcomes, no file table). Wording only, no behavior change.
 
 ## 0.2.0 (2026-12-21)
 
