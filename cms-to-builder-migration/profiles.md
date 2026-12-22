@@ -47,21 +47,31 @@ Rules for looking:
 
 When unsure, choose the larger profile. Record the choice and who made it in the decision log.
 
+You can mix by row. For example, take the interview depth from Light and the verification from Standard. Record which rows you took from which column, and keep the firm rules in every case.
+
 ## What changes
 
 | | Light | Standard | Large |
 | --- | --- | --- | --- |
 | Interview | The core questions (marked ★ in `questionnaire.md`) | The full questionnaire | The full questionnaire, with an owner for each section (content, SEO, platform, security) |
 | Gates | Every gate still exists. One person may sign several, and writes the decision down. | A named signer for each gate | Named signers, a change-control record, and a stand-in if a signer is out |
-| Write path | The editor, a CSV import, or the MCP. Check built-in options first (see `builder-gotchas.md`). | The MCP or the Write API, with the structure test, and one entry through your real path before the pilot | A script using the Write API, with throughput, retries, and rate limits measured in your own space first. The MCP for exploration and read-back. |
+| Write path | The editor, a CSV import, or the MCP. Check built-in options first (see `builder-gotchas.md`). | The MCP or the Write API (see `migration-tool.md` if scripting), with the structure test, and one entry through your real path before the pilot | A script using the Write API, with throughput, retries, and rate limits measured in your own space first. The MCP for exploration and read-back. |
 | Reading the source | An export or the source's API, read-only | An API or export with a read-only credential, and a count checked a second way | A full export with a read-only credential, saved in `source/`, counts checked two ways |
-| Publishing | Drafts first, published by a person after review | Decide the publish policy up front, and whether your tools can publish | Write the final state when creating, where the path allows it, rather than recreating drafts later. Decide webhook handling. Plan cleanup of stray drafts. |
+| Publishing | Drafts first, published by a person in the editor after review. The MCP has no publish tool, so see its limits in `builder-mcp.md`. | Decide the publish policy up front, and whether your tools can publish | Write the final state when creating, where the path allows it, rather than recreating drafts later. Decide webhook handling. Plan cleanup of stray drafts. |
 | Verification | Read back every entry | Read back every entry, plus a sampled diff of long and rich text | An automated comparison of source against target, written separately from the converter, plus sampled human review |
 | Records | `answers.md`, `plan.md`, `decisions.md` | Plus manifests (source ID to target ID) | Plus an audit trail of every write, with the decision log reviewed at each gate |
 | Rollback | A list of what you created, to remove by hand | What each wave wrote, and how to remove it | Tested on the pilot, per wave, including bulk removal |
 | People | One person | A status view anyone with a stake can check | One operator per content type or wave, handoffs written down, a status view |
 
 Builder facts behind some cells: the `published` value can be set on create, and Write API calls trigger webhooks by default (`documented`, see `builder-gotchas.md`). Rate limits and batch endpoints are not documented, so the large column's throughput advice is `unverified`.
+
+## Estimating effort
+
+There are no numbers here, because there is no evidence for any. Estimate from your own pilot:
+
+- Drivers: how many content types and how much they vary, rich text complexity, assets, references, locales, rounds of human review, time spent waiting on answers and sign-offs, and site code the app still needs.
+- Method: time the pilot per entry for each content type, including review. Multiply by the entries left, then add review and gate waiting time. Estimate site code work separately. Say it is an estimate and revise it after each wave.
+- In the one real run (`observed`, one operator, about 100 entries), the interview, inventory, and mapping were the slowest steps because they waited on human answers. Writes took minutes per wave. Wall-clock per phase was not recorded.
 
 ## What does not change
 

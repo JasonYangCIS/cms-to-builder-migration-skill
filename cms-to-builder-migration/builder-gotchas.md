@@ -67,6 +67,13 @@ Source: [Write API](https://www.builder.io/c/docs/write-api), [Upload API](https
 - Assets: `POST /api/v1/upload` takes the raw file, under 100 MB, with optional name, alt text, title, and folder. It returns a CDN URL. The docs give no list of file types or request limits. The docs' URL-upload snippet looks broken, so test it rather than copying it.
 - The Admin API (GraphQL) is for spaces, models, folders, assets, and users. Its overview lists no operation for content entries.
 
+## Rich text (`observed`, 2026-12-21, one space, one source, reported not reproduced)
+
+- Rich text went into Builder's built-in Text block as HTML. Conversion was done by hand in the run: headings, paragraphs, and bold and code marks to HTML tags, with `&` escaped. Do it in tested code, not by retyping (see `migration-tool.md`).
+- Tables, callouts, and calls to action became registered components, so the components must exist before the pilot.
+- Embedded entries and embedded assets did not occur, so they are untested. Internal links need rewriting to new paths.
+- Long text could only be spot-checked. Read it back and diff it where you can. Data shapes are in `builder-mcp.md`.
+
 ## References, models, and localization (documented)
 
 - References and symbols load only when `enrich` is requested. Some read calls enrich by default and the list calls need it set. The docs give two different depth limits (three nested layers in one place, a maximum `enrichLevel` of 4 in another), so test the depth you need. The docs do not show how an unenriched reference is stored. ([docs](https://www.builder.io/c/docs/enrich))

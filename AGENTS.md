@@ -4,7 +4,7 @@ This repo is a living skill. If you are here to plan your own migration, follow 
 
 ## What this repo is for
 
-Help for teams migrating content from any CMS into Builder.io, who fork or clone the repo and run the skill themselves: a discovery interview, a phased plan with gates, checklists, risk ratings, and Builder-specific notes. It started from a small pilot (about a dozen entries, one sandbox space) and a design discussion. Almost nothing here has been tested on a real migration yet.
+Help for teams migrating content from any CMS into Builder.io, who fork or clone the repo and run the skill themselves: a discovery interview, a phased plan with gates, checklists, risk ratings, and Builder-specific notes. It started from a small pilot (about a dozen entries, one sandbox space) and a design discussion. It has been run once on a real migration. Most of it is still untested (see Known gaps).
 
 Audience: the people running a migration, and the agents helping them. Write for them: "you" in human-facing docs, "the user" in instructions to an agent. Do not write as if one person is advising another.
 
@@ -56,6 +56,7 @@ Never commit real customer or company data, credentials, real space or entry IDs
 - Localization, personalization, and targeting beyond URL are described but never exercised.
 - Connector versus Write API guidance is from one small space. Rate limits and throughput are unknown.
 - The code-context step (`cms-to-builder-migration/code-context.md`) was used once on a real app repo. Reliability across frameworks and SDK versions is untested.
+- The scripted write API path (`migration-tool.md`), the profiles, the look-up-first triage, the MCP read-back of a pilot, the workspace templates, and the guardrails note are design reasoning and have not been run.
 - No worked example yet.
 - No reference implementation is included on purpose. If one is added, label it one way to do it, with its tested scale.
 

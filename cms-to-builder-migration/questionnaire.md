@@ -69,3 +69,10 @@ Rows marked ★ are the core questions: enough to plan a light migration. The st
 | ★ Which meta fields must carry over: title, description, canonical, Open Graph, structured data? | The target page model may lack fields for them. | Fields to add, or accept losing |
 | Are internal links inside rich text rewritten? | Old paths break silently. | Link rewrite rule |
 | What is the pre-cutover baseline for rankings, traffic, and crawl errors? | Without it you cannot say whether the migration hurt. | Baseline captured |
+
+## Success and reporting
+
+| Question | Why it matters | Decision needed |
+| --- | --- | --- |
+| ★ How will you know the migration worked? What are the acceptance criteria? | Without them, "done" is an opinion, and the pilot has nothing to be checked against. | Acceptance criteria, written before the pilot |
+| Who gets a summary at the end, and what must it show? | Stakeholders need counts, what was dropped, and what is still open. | Audience and contents (see `summary.md` in `workspace-templates.md`) |

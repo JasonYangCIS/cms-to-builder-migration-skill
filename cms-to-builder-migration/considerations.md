@@ -9,6 +9,16 @@ Walk each area before the pilot and again before cutover. Tick an item only when
 - [ ] Content that depends on old rendering: shortcodes, template logic, fields that only make sense in the old front end.
 - [ ] Audit for dead and duplicate content before migrating.
 
+## Target readiness
+- [ ] Models and fields exist for the mapping, including a source ID field on every model that will hold migrated entries.
+- [ ] Every component the mapping needs is built, registered, and visible in the space before content that uses it is written. A component added in code may not show in the space until the deployed site is opened in the editor (`observed`, one run).
+- [ ] Preview and draft mode work in the app, and a hand-made test entry renders.
+- [ ] The app's routes cover every model you will migrate, and a layout does not mount a second content block for another model.
+- [ ] SEO fields exist on the page model, and the app renders them.
+- [ ] Header, footer, sitemap, and other site-wide pieces exist or are on `post-migration.md`.
+- [ ] Localization is enabled and the space's plan allows it, if in scope.
+- [ ] Keys exist, are scoped, and have a named holder.
+
 ## Structure and references
 - [ ] Reference graph: circular links, shared components used on many pages, links to deleted or unpublished entries.
 - [ ] Inline versus shared: a component copied into every page cannot be updated centrally later.
@@ -22,6 +32,9 @@ Walk each area before the pilot and again before cutover. Tick an item only when
 - [ ] Meta titles, descriptions, Open Graph, structured data, and which target fields hold them.
 - [ ] Same-URL handling and cutover order: which page wins, and when the old URL stops serving.
 - [ ] Internal links inside rich text rewritten to new paths.
+- [ ] Redirect map: every old URL (from the source, a sitemap, analytics, or a crawl) maps to a new URL or an intentional removal, and the SEO owner has reviewed it.
+- [ ] Before and after crawl: compare status codes, titles, canonicals, and internal links, for a sample or all pages.
+- [ ] After cutover: spot-check the redirects and watch crawl errors for the agreed period.
 
 ## Assets
 - [ ] Hot-linked versus copied assets, and what happens to old URLs.
@@ -45,6 +58,14 @@ Walk each area before the pilot and again before cutover. Tick an item only when
 - [ ] Long text and rich text: read back and diff, not only spot-check.
 - [ ] Acceptance criteria written before the pilot.
 - [ ] Edge-case content: collect the strangest five percent of real content early.
+
+## Pilot review (what a person checks)
+- [ ] Open a handful of pilot entries in Builder's editor and compare each with the source.
+- [ ] Rendered page: layout, images, and components look right at desktop and mobile widths.
+- [ ] Rich text: headings, lists, tables, links, and any embeds survived.
+- [ ] Links and references point to the right target entries and pages.
+- [ ] URL, targeting rule, SEO fields, and published state are as agreed.
+- [ ] Anything the agent cannot see, such as brand and tone, and content that looks right but is wrong. Record who reviewed and what they accepted.
 
 ## People and governance
 - [ ] Named owners for mapping approval, content review, publish authority, and go or no-go.

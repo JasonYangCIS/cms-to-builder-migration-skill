@@ -1,6 +1,6 @@
 # Optional: test your data structure with an agent and the Builder MCP
 
-This note is optional and tool-specific. The rest of the skill works without it. Use it when you have an agent connected to Builder's MCP server ([docs](https://www.builder.io/c/docs/mcp-builder-server)) and want to check the mapping on a few entries before writing a migration script.
+This note is optional and tool-specific. The rest of the skill works without it. If you will write the import as a script against the write API, see `migration-tool.md`. The MCP is then most useful for exploring the space and reading content back. Use it when you have an agent connected to Builder's MCP server ([docs](https://www.builder.io/c/docs/mcp-builder-server)) and want to check the mapping on a few entries before writing a migration script.
 
 ## Why
 
@@ -12,7 +12,7 @@ Between Mapping and Pilot in `playbook.md`, as phase 2b. Its output is a revised
 
 ## Safety (these follow the firm rules in `SKILL.md`)
 
-- Sandbox space only. Before any write, confirm which space the agent is connected to and that it is the sandbox. If you cannot tell, stop and ask.
+- Sandbox space only. Before any write, confirm which space the agent is connected to and that it is the sandbox. If you cannot tell, stop and ask. If you have no sandbox and the target is the real space, see "No sandbox" in `playbook.md`.
 - Drafts only. Nothing is published.
 - Name everything with a prefix (for example `mig-test-`) so it can be found and removed.
 - Creating models is a change to the space. Confirm in the questionnaire who may create models, and get that person's go-ahead.
@@ -62,11 +62,15 @@ The same MCP wrote every entry in one real run, not only the pilot. What the run
 - **Parallel helpers:** one batch of posts per helper agent, run in parallel, with the main session spot-checking. Retries were rare, and the failures seen were parse errors, not rate limits. No rate-limit errors appeared. Per-entry cost was a few tool calls (create, then read back).
 - **Model updates replace the whole field list.** Sending a partial list drops the other fields, so always send the full list.
 - **Cheap checks:** reading the block source with a limit of 1 returned the total line count, which allowed comparing line counts against the draft.
-- **Publishing:** the MCP could not publish, so entries were recreated as published, with the human's explicit approval and a rule agreed first (publish only what was published in the source). The old drafts were archived by hand afterwards. The decisions were written to a running decision log, with a named signer at each gate.
+- **Publishing:** published status could be set when an entry was created but not changed afterward, and the MCP had no publish tool. If your policy allows it, and the pilot has been reviewed and a person has approved, create the waves as published so no recreate pass is needed. Entries created earlier as drafts would still need a person to publish them in the editor or to be recreated. (`observed` for the behavior, one run. That it would have avoided the recreate pass is the reviewer's inference.) In the run, entries were recreated as published, with the human's explicit approval and a rule agreed first (publish only what was published in the source). The old drafts were archived by hand afterwards. The decisions were written to a running decision log, with a named signer at each gate.
 - **Checked:** read-back of every page and a sample of posts, comparing line counts, published status, the URL rule, and the new reference IDs, plus a check that nothing in the source changed after the freeze date.
 - **Not checked:** character-level diffs of long text on most posts, visual rendering, and the editor UI.
 
 `unverified`, from the same run: recreating entries as published may leave a draft and a published copy at the same URL, which could collide until the drafts are archived. Fresh writes may not appear on a dev server for a few minutes because of caching. Test both in your own space.
+
+## Reading back a script's pilot (optional)
+
+If a script wrote the pilot, the MCP can check it from the outside. Ask the agent to read each pilot entry back through the MCP and compare it with the source: fields, references, rich text, the URL and its targeting rule, and the published state. A checker that did not write the content is a better check than the writer checking itself. It suits a sample, not a full run, because it is one call per entry. `unverified` as a method. It was not used this way in the real run.
 
 ## What it cannot tell you
 

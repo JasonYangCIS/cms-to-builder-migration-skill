@@ -25,6 +25,8 @@ Working list. When one is answered, move the answer into the skill (with an evid
 
 ## Scale and repeatability (untested)
 
+- The scripted write API path in `migration-tool.md` has not been run through this skill. Test it end to end in a sandbox: dry run, one entry, a pilot, a rerun with no duplicates, a verify pass, and a rollback. Record throughput and any limits seen.
+
 The one real run was about 100 entries, one locale, and one operator. These are still open. Each needs a test or a documented answer before the skill can make a claim about it.
 
 - Write path at volume: a script using the Write API, with retries, rate-limit handling, and safe reruns. The Write API docs state no rate limits and no batch endpoint. Is there an upsert by external ID, or only create (always new) and replace?
