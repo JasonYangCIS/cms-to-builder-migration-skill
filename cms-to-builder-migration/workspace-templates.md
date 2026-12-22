@@ -8,7 +8,7 @@ The agent saves its working files in `migration-workspace/` (git-ignored). These
 
 ```
 # Answers
-Profile: <light | standard | large>   Chosen by: <role>   Date: <date>
+Skill version: <x.y.z>   Profile: <light | standard | large>   Chosen by: <role>   Date: <date>
 
 ## <questionnaire section name>
 | Question | Answer | Source | Owner | Status |

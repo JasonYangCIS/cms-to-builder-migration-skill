@@ -1,8 +1,17 @@
 # Changelog
 
-Newest first. One line per change: date, what, why, evidence.
+Newest first, grouped by version. The version rules are in `AGENTS.md`. One line per change: what, why, evidence. New changes go under Unreleased, and are moved under a version heading at release.
 
-## 2026-12-21
+## Unreleased
+
+Nothing yet.
+
+## 0.1.0 (2026-12-21)
+
+The first versioned release. It covers everything since the repo started on 2026-12-03: the first draft, then the changes after the first real run. Entries keep their original dates.
+
+### 2026-12-21
+- Added semantic versioning: the repo starts at 0.1.0, with a "Skill version" line in `SKILL.md` that the agent states at the start and records in `answers.md`, a resume check when the version differs, a versioning section and release steps in `AGENTS.md`, a changelog grouped by version, and a version mention in the README. Why: the skill is copied into other repos and changes often, so users need to know which version they have. Evidence: maintainer decision, no behavior change.
 - Applied a second review of the changes by the agent that ran the real run: README and `migration-tool.md` now say a script is for volume, reruns, or an audit trail and the MCP can be enough for a small run; `builder-mcp.md` says published status could be set at create but not changed after; Light publishing points to the MCP limits; playbook gets a no-sandbox note, a mapping-change rule, a components-needed list, and accepted losses from the mapping gate; `migration-tool.md` gets a key-scope question and a link-rewrite property; `SKILL.md` gets a resume note, a helpers-cannot-sign rule, and a short round for small runs; `guardrails.md` maps guardrails to write paths, adds a no-read-only-credential fallback, a key-loading pattern, and a safer way to check a block; `workspace-templates.md` uses one manifest per kind; `profiles.md` allows mixing by row. Why: the reviewer's facts and counterfactual. Evidence: `observed` where it saw it in one run, otherwise inference, and the reviewer read only some of the files.
 - Full-repo review fixes: added playbook phase 2a (prepare the target) with a "Target readiness" checklist; added `workspace-templates.md` (answers, plan, decisions, manifest, summary) and `guardrails.md` (enforcing the five rules in tooling and testing it); added `SKILL.md` steps 11 (run the phases, record gate sign-offs) and 12 (summary and retro offer); added a rich-text note to `builder-gotchas.md`, an effort-estimating method to `profiles.md`, a success and reporting section to the questionnaire, and redirect and SEO check items; updated the README read order and contents, and `AGENTS.md` status and known gaps; removed the empty `examples/` folder. Why: a full review found gaps and stale text. Evidence: design reasoning plus the first run. The new notes are `unverified` except where labeled `observed`.
 - Added a sample option and a build-order step to `migration-tool.md` (the pilot is the script run on a deliberate sample, then verified separately), an optional "Reading back a script's pilot" section to `builder-mcp.md`, and a "Pilot review (what a person checks)" list to `considerations.md`, linked from the playbook. Why: the pilot needs a defined sample, an independent check, and a human review checklist, and the MCP is a free independent reader. Evidence: design reasoning, `unverified`. The MCP read-back was not used this way in the real run.
@@ -24,7 +33,7 @@ Newest first. One line per change: date, what, why, evidence.
 - Reconciled the Builder notes with Builder's public docs (Write, Upload, Admin APIs, enrich, localization, model types, move content, Builder Agent). Added a `documented` Write API section, references and localization notes, and a "built-in options first" note to `builder-gotchas.md`. Corrected the questionnaire's claim that there may be no promote step between spaces (entries can be copied in the UI, assets cannot). Added webhooks-fire-by-default to considerations. Updated open questions: rate limits, PATCH and `query`, `published` default, and localized JSON shape are documented as silent, not answered. Evidence: docs pages read 2026-12-21, fetched by a summarizing agent, with no testing in a space. The "Move content or Spaces" page was reached after the syncing-content URL served an unrelated page. Priority and tie-break rules on the Scheduling page not yet read.
 - README now says up front that the skill is expected to work best when run from the app repo that renders Builder content (existing Builder setup and custom components), and still works without one. Why: the code-context step was easy to miss, and it is where the mapping questions get answered fastest. Evidence: design reasoning only, code-context step still untested on a real app repo.
 
-## 2026-12-03
+### 2026-12-03
 - Renamed folder `skill/` to `cms-to-builder-migration/` and added an install note to the README, so a copy into another repo's skills folder does not collide with existing skills. `SKILL.md` keeps its name. Evidence: design reasoning only, not tested in an agent's skill loader.
 - Added optional code-context step (`cms-to-builder-migration/code-context.md`): when run from an app repo, read registered components, routing, redirects, and the old CMS's types to pre-fill the interview. Never reads secrets. Findings are marked "from code, confirm". Evidence: design discussion only, untested.
 - First draft of the skill: questionnaire, playbook, considerations, risk ratings, Builder notes. Based on a small pilot and design discussion. Evidence: one sandbox space. Not yet tested in a second agent or on a real migration.

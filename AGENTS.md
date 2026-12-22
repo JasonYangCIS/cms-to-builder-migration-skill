@@ -35,9 +35,21 @@ When new evidence contradicts an old note, edit the note, keep the date, and rec
 3. If you add a question, fill all columns (question, why it matters, decision needed).
 4. If you add a Builder note, add its evidence label and say how to test it.
 5. Run `bash scripts/check.sh`. It must pass.
-6. Add a line to `CHANGELOG.md` (date, what, why, evidence).
+6. Add a line under Unreleased in `CHANGELOG.md` (what, why, evidence).
 7. If the change reflects a decision or reverses one, add it to `docs/decisions.md`.
 8. Commit with a message that says why, not only what.
+
+## Versioning
+
+The skill follows semantic versioning, MAJOR.MINOR.PATCH. The version lives in one place, the "Skill version" line in `cms-to-builder-migration/SKILL.md`, because that folder is what gets copied into other repos. The changelog and git tags live in this repo.
+
+- **MAJOR:** a change that can break a run in progress or saved files. That means changing or adding a firm rule, renaming or removing a file or step that others rely on, or changing the workspace file layouts so older workspace files no longer fit.
+- **MINOR:** new questions, phases, notes, or files that do not break older use.
+- **PATCH:** wording, corrections, and evidence labels that change no behavior.
+- **0.x:** before 1.0, anything may change in a minor version. Move to 1.0.0 only after at least one more real migration, ideally one run in a different agent, and when the firm rules and file layouts have stopped moving.
+- Every change to a firm rule gets a `docs/decisions.md` entry, as before.
+
+To release: move the Unreleased entries under a new version heading with the date, update the version line in `SKILL.md`, run `bash scripts/check.sh`, commit, create an annotated tag `vX.Y.Z` on that commit, and push the commit and the tag. Never move or reuse a published tag. If a release is wrong, make a new one.
 
 ## Privacy and scrubbing
 

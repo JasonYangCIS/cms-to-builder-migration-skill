@@ -67,7 +67,7 @@ Everything else is a recommendation. You can choose differently if you understan
 
 ## Status
 
-Early draft. It has been run once on a real migration (Contentful to Builder, one working day, one operator, one space). It has not been tested in more than one agent. See `docs/open-questions.md` for what is still unproven. The Builder notes come from that run and one small sandbox space, so confirm them in yours before relying on them.
+Version 0.1.0, an early draft: before 1.0, anything may change between minor versions (see `CHANGELOG.md`). It has been run once on a real migration (Contentful to Builder, one working day, one operator, one space). It has not been tested in more than one agent. See `docs/open-questions.md` for what is still unproven. The Builder notes come from that run and one small sandbox space, so confirm them in yours before relying on them.
 
 ## Improving it
 
