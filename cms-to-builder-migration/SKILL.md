@@ -5,7 +5,7 @@ description: Plan and run the decision-making side of migrating content from any
 
 # CMS to Builder migration guide
 
-Skill version: 0.1.0 (pre-1.0, so anything can change between minor versions). Tell the user this version when you start, and record it in `answers.md`.
+Skill version: 0.1.1 (pre-1.0, so anything can change between minor versions). Tell the user this version when you start, and record it in `answers.md`.
 
 This skill helps the person running a migration plan it well. It advises. It does not require any particular tool, language, or pipeline. Use whatever the team already has: scripts, a connector, an agent, a spreadsheet, or manual work.
 
