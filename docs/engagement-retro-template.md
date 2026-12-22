@@ -34,4 +34,4 @@ For each: what happened, the setup, the date, and how to reproduce.
 ## Follow-ups
 - [ ] Add a line to `CHANGELOG.md`
 - [ ] Update `docs/decisions.md` if a decision changed
-- [ ] Update `docs/open-questions.md`
+- [ ] Update the `unverified` notes in the skill and the known gaps in `AGENTS.md`

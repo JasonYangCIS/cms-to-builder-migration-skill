@@ -23,7 +23,7 @@ Walk each area before the pilot and again before cutover. Tick an item only when
 - [ ] Reference graph: circular links, shared components used on many pages, links to deleted or unpublished entries.
 - [ ] Inline versus shared: a component copied into every page cannot be updated centrally later.
 - [ ] Draft versus published state: a published entry can link to an unpublished one.
-- [ ] Version history: confirm whether it is needed. Teams often assume it migrates.
+- [ ] Version history: confirm whether it is needed. Teams often assume it migrates (opinion).
 - [ ] Ordering: list order, featured items, curated collections.
 
 ## URLs, SEO, and discoverability
@@ -57,7 +57,7 @@ Walk each area before the pilot and again before cutover. Tick an item only when
 - [ ] Visual comparison for key templates.
 - [ ] Long text and rich text: read back and diff, not only spot-check.
 - [ ] Acceptance criteria written before the pilot.
-- [ ] Edge-case content: collect the strangest five percent of real content early.
+- [ ] Edge-case content: collect the strangest few percent of real content early (a rule of thumb, not measured).
 
 ## Pilot review (what a person checks)
 - [ ] Open a handful of pilot entries in Builder's editor and compare each with the source.

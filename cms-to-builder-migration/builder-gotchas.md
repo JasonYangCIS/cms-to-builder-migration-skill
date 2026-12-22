@@ -1,6 +1,6 @@
 # Builder-specific notes
 
-These apply when the target is Builder.io. Notes labeled `observed` come from a small sandbox space and are not guarantees. The date and exact setup of that testing were not recorded (date and setup not recorded), so treat those notes as weaker evidence than a dated observation, and re-test them in your own space. See `docs/open-questions.md`. Notes labeled `documented` link to Builder's docs, read 2026-12-21. Docs change, so check the link. Either way, confirm in your own space with a one-entry test before relying on a note.
+These apply when the target is Builder.io. Notes labeled `observed` come from a small sandbox space and are not guarantees. The date and exact setup of that testing were not recorded (date and setup not recorded), so treat those notes as weaker evidence than a dated observation, and re-test them in your own space. See the unverified notes below and the known gaps in `AGENTS.md`. Notes labeled `documented` link to Builder's docs, read 2026-12-21. Docs change, so check the link. Either way, confirm in your own space with a one-entry test before relying on a note.
 
 Not every unknown is open. Where the docs are silent, this file says so. Silent is not the same as safe.
 
@@ -11,7 +11,7 @@ Not every unknown is open. Where the docs are silent, this file says so. Silent 
 - An update that sent only the URL field was ignored by the Write API. Sending the URL field and the `query` rule together changed both.
 - Through the content connector, updating only the URL field changed that field and left the targeting rule unchanged. Setting the targeting rule needs the separate `targeting` input.
 - A later run (`observed`, 2026-12-21, one space, Builder MCP, page-kind model, reported not reproduced) found the opposite on create: setting the URL in the entry data created the targeting rule automatically, and passing a URL targeting rule explicitly was rejected. The two notes may reflect different tools, model kinds, or versions. Test which applies to your path.
-- Practical rule: set both where the path allows it, then read the entry back and check both.
+- Practical rule: on the MCP, set the URL in the entry data and let it create the rule, because an explicit rule was rejected there. On the Write API (`unverified`, since the docs show `query` only in the create example), send the URL in data and the `query` rule together on create. On either path, read the entry back and check both.
 - Verification should check the targeting rule, not only the stored URL, so a page that would not be served is caught.
 
 ## Same-URL pages
@@ -25,6 +25,8 @@ Not every unknown is open. Where the docs are silent, this file says so. Silent 
 
 ## Content connector versus the Write API
 
+The older notes in this file say "content connector": an agent-driven connector with one call per entry. It may be the same as the Builder MCP or an earlier tool, and the original notes do not say (`unverified`). Treat the MCP as the connector path when you compare, and test one entry.
+
 | Factor | Content connector | Write API |
 | --- | --- | --- |
 | Auth | Signs in as a user | A private key for the space |
@@ -37,15 +39,15 @@ Not every unknown is open. Where the docs are silent, this file says so. Silent 
 | Audit trail | Not in your own logs unless you add it | Whatever you log |
 
 - Small or exploratory work and exceptions fit the connector. Large or repeatable runs fit the API. Mixing them is common.
-- Whichever is used, write both the URL and the targeting rule, and read back to confirm.
+- Whichever is used, read back and check both the URL and the targeting rule.
 - Test one entry on each path in your own space. Rate limits, throughput, and field coverage (assets, references) are not established here.
 
 ## Other things to confirm in the space
 
-- Which page, section, data, and symbol models and registered components exist.
+- Which page, section, data, and symbol models and registered components exist. Registering a component makes it appear in the Visual Editor, and the editor loads your site at the preview URL (`documented` from docs snippets, [register components](https://www.builder.io/c/docs/custom-components-setup), [preview URL](https://www.builder.io/c/docs/guides/preview-url)). That fits the real run, where a component added in code showed in the space only after the deployed site was opened in the editor. Open the site in the editor once after deploying new components.
 - Whether localization is enabled.
-- Which custom targeting attributes exist.
-- Whether the page model has fields for SEO data (canonical, Open Graph, noindex). In the sandbox tested it had only title and description.
+- Which custom targeting attributes exist. They are created in Space Settings, applied to content in the editor, and passed from your code (`documented`, [custom targeting attributes](https://www.builder.io/c/docs/custom-targeting-attributes)). The docs read do not say whether they can be created programmatically.
+- Whether the page model has fields for SEO data (canonical, Open Graph, noindex). Custom fields can be added to any kind of model, including page models (`documented`, [custom fields](https://www.builder.io/c/docs/custom-fields)), and the real run added SEO fields to its page model (`observed`, 2026-12-21, one space). The sandbox page model tested earlier had only title and description, so add the fields you need.
 - Preview URLs shown by tools may be stale. Do not rely on them.
 
 ## Check Builder's built-in options before scripting
@@ -74,6 +76,16 @@ Source: [Write API](https://www.builder.io/c/docs/write-api), [Upload API](https
 - Embedded entries and embedded assets did not occur, so they are untested. Internal links need rewriting to new paths.
 - Long text could only be spot-checked. Read it back and diff it where you can. Data shapes are in `builder-mcp.md`.
 
+## Write API: where to look
+
+The facts below were read on 2026-12-21 and are `documented`. Follow the links for the full request and response shapes, which this file does not copy.
+
+- [Write API](https://www.builder.io/c/docs/write-api): create with `POST https://builder.io/api/v1/write/<model>`, and replace (`PUT`), update (`PATCH`), and delete (`DELETE`) with `https://builder.io/api/v1/write/<model>/<entry-id>`. The body takes properties such as `name`, `published` (`draft`, `published`, or `archived`), optional `query` (targeting), and `data`. The page does not say which fields are required or list the `query` operators. `data.blocks` applies to page and section models, not data models. `PUT` "creates or replaces", and creates the resource if it does not exist. `triggerWebhooks=false` suppresses webhooks. The page states no rate limits and no batch endpoint. Schema types are linked from the page.
+- [Upload API](https://www.builder.io/c/docs/upload-api): `POST https://builder.io/api/v1/upload` with a private key, under 100 MB, with optional `name`, `altText`, `title`, `folder`, and `url` parameters. It returns a CDN URL. The docs give no full list of allowed file types.
+- [Content API](https://www.builder.io/c/docs/content-api): reads from `https://cdn.builder.io/api/v3/content/<model>`. Filter by a custom field with `query.data.<field>=<value>`. `limit` defaults to 30 and has a maximum of 100, with `offset` for paging. `enrich=true` loads references, with a maximum `enrichLevel` of 4. Reads can be served from a CDN cache (`cachebust` forces fresh data). The page does not say how to include drafts.
+- [Private API keys](https://www.builder.io/c/docs/using-your-api-key#private-keys), [models](https://www.builder.io/c/docs/models-intro), and [custom fields](https://www.builder.io/c/docs/custom-fields).
+- The Write API is separate from the [Admin API](https://www.builder.io/c/docs/admin-graphql-api), which handles models.
+
 ## References, models, and localization (documented)
 
 - References and symbols load only when `enrich` is requested. Some read calls enrich by default and the list calls need it set. The docs give two different depth limits (three nested layers in one place, a maximum `enrichLevel` of 4 in another), so test the depth you need. The docs do not show how an unenriched reference is stored. ([docs](https://www.builder.io/c/docs/enrich))
@@ -81,5 +93,38 @@ Source: [Write API](https://www.builder.io/c/docs/write-api), [Upload API](https
 - Localization is a plan feature (Pro and Enterprise per the docs), so check the space's plan. There are four approaches: inline (per field), whole entry, localized data models, and translation-provider integrations. ([intro](https://www.builder.io/c/docs/localization-intro))
   - Inline: mark a field as localized and give a value per locale. Fits identical structure across locales. Deleting a block removes it from every locale.
   - Whole entry: one entry per locale, targeted with a Locale target. Fits structure that differs. There is no default entry, so a locale with no matching entry receives nothing. ([inline](https://www.builder.io/c/docs/localization-inline), [whole entry](https://www.builder.io/c/docs/localization-whole-entry))
-  - The docs read do not show the JSON shape of localized fields. Create one by hand in the UI and read it back before designing the mapping.
-- The docs read do not say how Builder breaks ties between pages with the same URL, or whether drafts and scheduled content are served. The whole-entry page points to a priority section on the Scheduling page, which has not been read yet.
+  - The docs read do not show the JSON shape of localized fields. Shapes seen in two example entries are in "Localized entries: stored shape" below. Still read one of your own back before designing the mapping.
+- Priority between entries at the same URL, and scheduled content, are covered in "Same-URL pages" above.
+
+## Localized entries: stored shape (`observed`, 2026-12-21, one demo space, two example pages read through the Content API, supplied by a maintainer)
+
+These are read-backs of entries someone built in the editor, one per approach. How to write them through the Write API or the MCP is not tested. Values below are placeholders.
+
+Inline (field-level) localization, one entry:
+
+- A localized field holds an object, not a plain value: `{"@type":"@builder.io/core:LocalizedValue","Default":"<text>","<locale>":"<text>"}`. The default locale is the key `Default`, and the others use the locale code, for example `es-MX` and `es-ES`.
+- It applies to model fields (`data.title`) and to component inputs inside blocks (`component.options.headline`, `copy`, a button label, and also an image URL).
+- Inputs that are not localized stay plain values (for example a link URL).
+- A locale can be missing from the object (an image had `Default` and one locale only). What visitors of the missing locale get is `unverified`.
+- The editor also wrote metadata on each block: `meta.localizedTextInputs` lists the localized input names, and `meta["transformed.<input>"]` is `"localized"`. Whether you must write these when creating entries through an API is `unverified`.
+
+Whole-entry localization, one entry per locale:
+
+- The localized copy is a separate entry of the same model at the same URL. Its `query` has two rules: `{"@type":"@builder.io/core:Query","property":"urlPath","operator":"is","value":"<url>"}` and `{"@type":"@builder.io/core:Query","property":"locale","operator":"is","value":["<locale>"]}`. The locale value is a list of codes.
+- Its text inputs are plain strings in that locale, and its blocks can differ from the other entries.
+- The entry for the default locale had only the `urlPath` rule, with no locale rule. A visitor in the other locale matches both entries at that URL, so same-URL priority applies (see above). Whether the locale-specific entry must sit above the other one, and what the entry without a locale rule serves, is `unverified`. Test with two entries before you write the waves.
+
+For a migration: map a source that stores locales per field to inline localized values, and a source that stores a whole page per locale to whole entries with a `locale` rule next to the `urlPath` rule. Use the locale codes that the space lists. The locale list in the Builder MCP (`list_locales`) is one way to read them.
+
+## Still unverified (test in your own space)
+
+Nobody has answered these, and the docs read do not. Each is a one-entry test in a sandbox. Record the result as an `observed` note with the date and setup.
+
+- Write API: what `published` defaults to when omitted, whether `PATCH` merges or replaces `data` and accepts `query` or `published`, and whether the entry ID you give to `PUT` is kept. The docs say `PUT` creates a missing resource, so a chosen ID could give safe reruns. Test it.
+- URL and targeting on each path: create and update with and without `query`, and read back. The older `observed` notes above have no date or setup, so re-test them too.
+- Same-URL priority: where an entry created through the Write API or the MCP lands in the Content list, and whether priority is per URL, per model, or per folder.
+- Throughput, rate limits, and webhooks at volume. No limits and no batch endpoint are documented. A bulk run can fire rebuilds and indexing for every entry.
+- Localized fields: how to write the shapes above through the Write API or the MCP, what a missing locale key serves, whether the editor's `localizedTextInputs` metadata is required, and which entry wins when a locale-specific entry and one with no locale rule share a URL.
+- Rich text with embedded entries or assets, and field coverage for assets and references on each path.
+- Whether custom targeting attributes can be created programmatically. They are created in Space Settings (`documented`).
+- Whether there is a supported way to publish, archive, delete, or change status after create. See the limits in `builder-mcp.md`.

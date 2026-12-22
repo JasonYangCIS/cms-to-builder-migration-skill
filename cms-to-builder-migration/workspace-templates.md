@@ -44,7 +44,7 @@ Keep one manifest per kind: entries, assets, assets copied from another space, a
 source_id  source_type  target_model  target_id  state  wave  written_at  notes
 ```
 
-`state` is one of: pending, draft, published, failed, skipped (with a reason in notes). The manifests are the rerun record, the reference re-map table, and the verification input. For a small run, a manifest of just source ID, target ID, and state is enough.
+`state` is one of: pending, draft, published, failed, skipped (with a reason in notes). The manifests are the rerun record, the reference re-map table, and the verification input. For a small run, a manifest of just source ID, target ID, and state is enough. Keep the notes column short and free of content or customer data.
 
 ## `summary.md` (at the end)
 

@@ -59,18 +59,20 @@ Never commit real customer or company data, credentials, real space or entry IDs
 
 - Real migrations: use `docs/engagement-retro-template.md` afterward, then fold the lessons into the skill and `CHANGELOG.md`.
 - Tests in a real space: record results as `observed` notes.
-- Open questions: keep them in `docs/open-questions.md`. When one is answered, move the answer into the skill and remove it from the list.
+- Unknowns: write them in the file they affect, as `unverified` notes with how to test them. There is no separate list. Gaps that belong to the whole repo go under Known gaps below. When one is answered, update the note and its label, and record it in `CHANGELOG.md`.
 
-## Known gaps (see `docs/open-questions.md` for the working list)
+## Known gaps
 
 - Not tested in any agent other than the one that wrote it.
 - Run on one real migration only (one source, one space, one operator). Other sources, locales, and larger scale are untested.
-- Localization, personalization, and targeting beyond URL are described but never exercised.
+- Localization is described and its stored shape has been read back from two examples, but writing localized entries was never exercised. Personalization and targeting beyond URL were never exercised.
 - Connector versus Write API guidance is from one small space. Rate limits and throughput are unknown.
 - The code-context step (`cms-to-builder-migration/code-context.md`) was used once on a real app repo. Reliability across frameworks and SDK versions is untested.
 - The scripted write API path (`migration-tool.md`), the profiles, the look-up-first triage, the MCP read-back of a pilot, the workspace templates, and the guardrails note are design reasoning and have not been run.
+- The risk ratings, the ★ core questions, and the profile choices are design reasoning checked against one run. Revisit them after a second run.
+- Builder behavior still untested is listed as `unverified` notes in `cms-to-builder-migration/builder-gotchas.md` and `cms-to-builder-migration/builder-mcp.md`. The biggest are write API semantics, writing localized entries, and behavior at volume.
 - No worked example yet.
-- No reference implementation is included on purpose. If one is added, label it one way to do it, with its tested scale.
+- No reference implementation is included on purpose. A separate script pipeline pilot exists (10 entries to 2 pages, scale unproven). Decide how it relates to this skill after a second real run. If one is added, label it one way to do it, with its tested scale.
 
 ## Things not to do
 

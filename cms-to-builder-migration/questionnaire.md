@@ -12,7 +12,7 @@ Rows marked ★ are the core questions: enough to plan a light migration. The st
 | --- | --- | --- |
 | ★ Which CMS, and how can the content be read: API, export file, database dump, or rendered HTML? | Sets how content is extracted. | Read method and credentials owner |
 | ★ Is access strictly read-only? If an agent will read the source through an MCP server or connector, can any of its tools write? | Keeps the source safe. Some connectors expose write tools. | Scoped, revocable access, and tools the agent must not call (see `source-access.md`) |
-| ★ Entries per content type, and how much is dead or duplicate? | Often 30 to 60 percent should not move. | What to cut first |
+| ★ Entries per content type, and how much is dead or duplicate? | A large share often should not move (opinion, not measured). | What to cut first |
 | ★ Is content structured types or HTML blobs? | Blobs mean parsing, not mapping. | Parsing approach |
 | Published only, or drafts too? | May need a preview credential. | Draft scope |
 | ★ How is rich text stored, and which embeds and custom marks exist? | The main place fidelity is lost. | What degrades, and who accepts it |

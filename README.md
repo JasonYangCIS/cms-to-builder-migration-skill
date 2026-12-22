@@ -52,7 +52,7 @@ The agent is told never to open `.env` or other secret files. Check your own set
 | `cms-to-builder-migration/risks.md` | Risk ratings, sizing signals, decision log |
 | `cms-to-builder-migration/builder-gotchas.md` | Builder-specific notes, labeled as observations |
 | `AGENTS.md` | Guide for anyone improving this repo |
-| `docs/` | Decisions, open questions, and a template for sharing what you learned |
+| `docs/` | Decisions, and a template for sharing what you learned |
 | `scripts/check.sh` | Scan for stray identifiers and secrets before you commit |
 
 ## Firm rules
@@ -67,7 +67,7 @@ Everything else is a recommendation. You can choose differently if you understan
 
 ## Status
 
-Version 0.1.1, an early draft: before 1.0, anything may change between minor versions (see `CHANGELOG.md`). It has been run once on a real migration (Contentful to Builder, one working day, one operator, one space). It has not been tested in more than one agent. See `docs/open-questions.md` for what is still unproven. The Builder notes come from that run and one small sandbox space, so confirm them in yours before relying on them.
+Version 0.2.0, an early draft: before 1.0, anything may change between minor versions (see `CHANGELOG.md`). It has been run once on a real migration (Contentful to Builder, one working day, one operator, one space). It has not been tested in more than one agent. See the known gaps in `AGENTS.md` for what is still unproven. The Builder notes come from that run and one small sandbox space, so confirm them in yours before relying on them.
 
 ## Improving it
 

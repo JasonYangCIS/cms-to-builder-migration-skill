@@ -1,6 +1,6 @@
 # Optional: test your data structure with an agent and the Builder MCP
 
-This note is optional and tool-specific. The rest of the skill works without it. If you will write the import as a script against the write API, see `migration-tool.md`. The MCP is then most useful for exploring the space and reading content back. Use it when you have an agent connected to Builder's MCP server ([docs](https://www.builder.io/c/docs/mcp-builder-server)) and want to check the mapping on a few entries before writing a migration script.
+This note is optional and tool-specific. The rest of the skill works without it. Facts about Builder itself live in `builder-gotchas.md`. This note is how to use the MCP, and what one run saw. If you will write the import as a script against the write API, see `migration-tool.md`. The MCP is then most useful for exploring the space and reading content back. Use it when you have an agent connected to Builder's MCP server ([docs](https://www.builder.io/c/docs/mcp-builder-server)) and want to check the mapping on a few entries before writing a migration script.
 
 ## Why
 
@@ -28,7 +28,7 @@ Between Mapping and Pilot in `playbook.md`, as phase 2b. Its output is a revised
    - for pages, both the URL and the targeting rule are set
    - how rich text was stored, and whether it renders acceptably in preview
    - whether references resolve, and to what depth
-   - the stored shape of localized fields
+   - the stored shape of localized fields (see "Localized entries: stored shape" in `builder-gotchas.md`)
 5. Record what you saw in `migration-workspace/structure-test.md` as `observed` notes with the date and setup (space, model types, tool used). Fix the mapping where it failed, then repeat for the changed parts.
 6. Clean up the test models and entries, or list them so someone can.
 
@@ -66,7 +66,7 @@ The same MCP wrote every entry in one real run, not only the pilot. What the run
 - **Checked:** read-back of every page and a sample of posts, comparing line counts, published status, the URL rule, and the new reference IDs, plus a check that nothing in the source changed after the freeze date.
 - **Not checked:** character-level diffs of long text on most posts, visual rendering, and the editor UI.
 
-`unverified`, from the same run: recreating entries as published may leave a draft and a published copy at the same URL, which could collide until the drafts are archived. Fresh writes may not appear on a dev server for a few minutes because of caching. Test both in your own space.
+`unverified`, from the same run: leftover drafts at a URL may collide with the published copy until they are archived (see "Same-URL pages" in `builder-gotchas.md`), and fresh writes may not appear on a dev server for a few minutes because of caching.
 
 ## Reading back a script's pilot (optional)
 
@@ -79,11 +79,11 @@ If a script wrote the pilot, the MCP can check it from the outside. Ask the agen
 - How things look to a visitor on the live site, or whether a component actually appears there. Have a person spot-check the live site after the import.
 - Which entries refer to an entry (the run found no tool for listing references to one), so check what refers to an entry before archiving it.
 
-## Limits seen in one real run (`observed`, 2026-12-21, one space, one working day, Contentful to Builder with the Builder MCP and Upload API. Reported by the agent that ran it and not reproduced.)
+## Limits seen in one real run (`observed`, 2026-12-21, one space, one working day, a structured CMS to Builder with the Builder MCP and Upload API. Reported by the agent that ran it and not reproduced.)
 
 - Content creation makes drafts. The update tool could not change publish status, no publish tool was exposed, and a publish option on the source-edit tool did not publish a draft. The workaround, used only on the user's explicit instruction, was to recreate each entry as published. That leaves the old drafts behind, to be archived by hand. Decide before cutover who publishes, how, and who archives the leftovers.
-- No delete or archive tool for entries, models, or assets. Clean up test objects in the Builder UI.
-- For page-kind models, setting the URL in the entry data created the URL targeting rule automatically, and an explicitly passed URL targeting rule was rejected. Read back to confirm. This differs from the earlier connector note in `builder-gotchas.md`.
+- No delete or archive tool for entries, models, or assets. Clean up test objects in the Builder UI. The Write API documents a delete and an `archived` status (see `builder-gotchas.md`).
+- For page-kind models, setting the URL in the entry data created the URL targeting rule automatically, and an explicitly passed URL targeting rule was rejected. Read back to confirm (see "URL targeting" in `builder-gotchas.md`).
 - Writing block content through the source-edit tool failed with a parse error unless the content was wrapped as a full component (`export default function MyComponent(props) { return (<div _id="0">...</div>); }`).
 - Reading drafts needed the entry id inside the query plus an include-unpublished option. Queries with `$in` or a regex on id or URL were unreliable, so read entries one by one.
 - Registered components: an unfiltered list was trimmed, which led to a wrong "missing" conclusion until the list was filtered by name. A component added in code was not registered in the space until the deployed site was opened in the editor.
@@ -91,5 +91,4 @@ If a script wrote the pilot, the MCP can check it from the outside. Ask the agen
 - The editor showed "Model Name Mismatch" on page entries because the site's layout always mounted a second content block for a different model. That was a site code problem, not a content problem. Check the layout.
 - The Upload API worked with a private key as a bearer token, loaded from the environment and never printed. Uploads were de-duplicated by asset name using asset search.
 - Long rich text could only be spot-checked. Read back and diff it where you can.
-- Earlier session note (2026-12-21, one session): the tool list had no delete operation. The run above agrees. Check what your own connection offers.
 - `unverified`: field type coverage when creating models.
