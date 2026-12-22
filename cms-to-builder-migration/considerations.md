@@ -18,6 +18,7 @@ Walk each area before the pilot and again before cutover. Tick an item only when
 
 ## URLs, SEO, and discoverability
 - [ ] URL map, 301 redirects, canonical URLs, hreflang, sitemaps, robots rules.
+- [ ] App-side code: a catch-all route shadowing the home page, a layout that mounts a second content block for another model (the editor then warns of a model-name mismatch), metadata and sitemap generation. Seen in one run as site bugs, not content bugs.
 - [ ] Meta titles, descriptions, Open Graph, structured data, and which target fields hold them.
 - [ ] Same-URL handling and cutover order: which page wins, and when the old URL stops serving.
 - [ ] Internal links inside rich text rewritten to new paths.

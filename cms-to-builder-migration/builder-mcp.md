@@ -39,7 +39,7 @@ The same connection can write the pilot entries, which suits small and explorato
 - Keep the pilot rules from `playbook.md`: one content type, around 10 entries, a sandbox, drafts only, and a human review before anything else.
 - Write each entry's URL and targeting rule together, then read it back and check both. A stored URL alone does not mean the page is served.
 - An agent doing one call per entry is slow and has no built-in log. Keep your own record of what was written, when, and the source ID of each entry, in `migration-workspace/`. Check for an existing entry before retrying a create that timed out, because a retry can duplicate it.
-- For waves and large runs, the Write API from a script is likely a better fit. Throughput through the MCP at volume is untested. Before choosing, run one entry through each path in your own space and compare the stored result.
+- For large runs, the Write API from a script may be a better fit. In one real run the whole import went through the MCP (see the next section), but throughput at larger volume is untested. Before choosing, run one entry through each path in your own space and compare the stored result.
 
 ## Data shapes seen in one real run (`observed`, 2026-12-21, one space, one source, reported by the agent that ran it, not reproduced)
 
@@ -53,11 +53,27 @@ Values are placeholders. Check each against your own space with one entry.
 - An asset upload: `POST https://builder.io/api/v1/upload?name=<stable-name>` with the private key as a bearer token, the file as the raw body, and a content type taken from the source asset (not the file name). The response holds a CDN URL. Using the name as a de-dup key (search assets by name first) worked.
 - Keep the source entry's ID on every migrated entry (a custom field), plus manifests of old-to-new IDs. This made recreating entries as published safe, because references could be re-mapped.
 
+## Using the MCP for the whole import (`observed`, 2026-12-21, one space, one source, about 100 entries, reported by the agent that ran it, not reproduced)
+
+The same MCP wrote every entry in one real run, not only the pilot. What the run did:
+
+- **Order:** inventory, interview, mapping, structure test, model creation, assets (through the upload API, not the MCP), taxonomy and author entries, then pages and posts, then read-back, then recreate as published.
+- **One entry per create call.** There was no bulk call. Entries that other entries refer to had to be created first, because references need the target ID. A manifest of old ID to new ID (a TSV file) was used to re-map references.
+- **Parallel helpers:** one batch of posts per helper agent, run in parallel, with the main session spot-checking. Retries were rare, and the failures seen were parse errors, not rate limits. No rate-limit errors appeared. Per-entry cost was a few tool calls (create, then read back).
+- **Model updates replace the whole field list.** Sending a partial list drops the other fields, so always send the full list.
+- **Cheap checks:** reading the block source with a limit of 1 returned the total line count, which allowed comparing line counts against the draft.
+- **Publishing:** the MCP could not publish, so entries were recreated as published, with the human's explicit approval and a rule agreed first (publish only what was published in the source). The old drafts were archived by hand afterwards. The decisions were written to a running decision log, with a named signer at each gate.
+- **Checked:** read-back of every page and a sample of posts, comparing line counts, published status, the URL rule, and the new reference IDs, plus a check that nothing in the source changed after the freeze date.
+- **Not checked:** character-level diffs of long text on most posts, visual rendering, and the editor UI.
+
+`unverified`, from the same run: recreating entries as published may leave a draft and a published copy at the same URL, which could collide until the drafts are archived. Fresh writes may not appear on a dev server for a few minutes because of caching. Test both in your own space.
+
 ## What it cannot tell you
 
 - Throughput, rate limits, or behavior at volume.
 - Whether the Write API behaves the same way. Earlier notes found the connector and the Write API differ (see `builder-gotchas.md`). Repeat one entry through your real migration path before the pilot.
-- How things look to a visitor on the live site.
+- How things look to a visitor on the live site, or whether a component actually appears there. Have a person spot-check the live site after the import.
+- Which entries refer to an entry (the run found no tool for listing references to one), so check what refers to an entry before archiving it.
 
 ## Limits seen in one real run (`observed`, 2026-12-21, one space, one working day, Contentful to Builder with the Builder MCP and Upload API. Reported by the agent that ran it and not reproduced.)
 

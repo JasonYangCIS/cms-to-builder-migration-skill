@@ -19,7 +19,7 @@ Rate each area after discovery, then revisit at every gate. These starting ratin
 
 ## Sizing signals
 
-The work gets materially larger when any of these appear. Ask about them first.
+The work gets materially larger when any of these appear. Ask about them first. `profiles.md` turns them into a light, standard, or large profile.
 
 - Several locales, or a locale model the target space does not support yet.
 - More than one Builder space.

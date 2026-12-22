@@ -23,6 +23,22 @@ Working list. When one is answered, move the answer into the skill (with an evid
 - What is the stored JSON shape of localized fields, and of rich text with embedded entries or assets? Neither was exercised.
 - How does a space learn about components added in code, and why did a space list them only after the deployed site was opened in the editor?
 
+## Scale and repeatability (untested)
+
+The one real run was about 100 entries, one locale, and one operator. These are still open. Each needs a test or a documented answer before the skill can make a claim about it.
+
+- Write path at volume: a script using the Write API, with retries, rate-limit handling, and safe reruns. The Write API docs state no rate limits and no batch endpoint. Is there an upsert by external ID, or only create (always new) and replace?
+- Publishing at volume: set `published` when creating, instead of recreating drafts as published and archiving by hand. What is the default when it is omitted? How are stray drafts found and cleaned up?
+- Webhooks: Write API calls trigger them by default. What does a bulk run set off (rebuilds, search indexing), and how is it suppressed or throttled?
+- Verification at volume: an automated, independent diff of source against target (text, fields, references, URLs), counts checked two ways, and a sampling plan for human review.
+- Reading the source at volume: full exports with a read-only credential, rather than an agent paging through an MCP server.
+- Assets at volume: batch upload, de-duplication, and rewriting asset URLs inside rich text.
+- Localization and many spaces: locale models, the stored shape of localized fields, and how content is promoted between spaces. The docs describe copying one entry at a time in the UI.
+- Many operators: concurrency, an audit trail of every write, approvals, and handoffs between teams.
+- Compliance: PII passing through an AI model, data residency, and credential revocation at scale.
+- Rollback at volume: how a bad wave is backed out.
+- Whether to add a labeled reference implementation. `AGENTS.md` leaves it out on purpose. A separate script pipeline pilot exists (10 entries to 2 pages, scale unproven). Decide how it relates to this skill.
+
 ## Skill quality
 
 - Does the interview work in agents other than the one that wrote it? Which ones read the skill format natively?

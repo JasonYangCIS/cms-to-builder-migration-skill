@@ -2,34 +2,36 @@
 
 Help for planning a content migration from any CMS into Builder.io: a discovery interview, a phased plan with decision gates, checklists, risk ratings, and Builder-specific notes.
 
-It advises. It does not require any tool, language, or pipeline, so it fits a one-person spreadsheet migration as well as a scripted one.
+It advises. It does not require any tool, language, or pipeline.
 
-## How to use it
+## What you get
 
-1. Fork or clone this repo.
-2. Open it in the AI coding agent or assistant you use, and ask it to follow `cms-to-builder-migration/SKILL.md`. Example: "Follow cms-to-builder-migration/SKILL.md and help me plan my migration."
-3. Answer the interview. Your answers and plan are saved in `migration-workspace/`, which is git-ignored so nothing sensitive is committed by accident.
-4. No agent? Read the files yourself in this order: `cms-to-builder-migration/questionnaire.md`, `cms-to-builder-migration/risks.md`, `cms-to-builder-migration/playbook.md`, `cms-to-builder-migration/considerations.md`, then `cms-to-builder-migration/builder-gotchas.md`.
+By the end of a session you should have covered, and saved in `migration-workspace/`:
 
-Do not paste credentials or customer data into a conversation with an agent.
+- **Size and profile:** a light, standard, or large profile, chosen from what the agent could look up and what you confirmed (`profiles.md`).
+- **Answers to the discovery interview:** content types, locales, targeting and any customer data platform, rich text, integrations, SEO and URLs, access, and compliance, each with an owner and a status (`answers.md`).
+- **Risks:** the top risks, rated and explained in plain words.
+- **A phased plan:** phases, a decision gate for each, and a named person who signs it (`plan.md`).
+- **A reviewed mapping and a pilot plan:** a content mapping you have read and approved, and a small pilot with a rollback story before anything goes live.
+- **Checklists:** pre-pilot and pre-cutover checks, with anything that has no owner raised.
+- **Builder-specific notes:** the behaviors most likely to surprise you.
+- **A decision log and a follow-up tracker:** why you chose what you chose, and the work that remains after the skill finishes (`decisions.md`, `post-migration.md`).
 
-If your agent is connected to the Builder MCP server, it can also create models and sample entries in a sandbox space, so you can test your data structure before writing a migration script. See `cms-to-builder-migration/builder-mcp.md`.
+What to expect:
 
-**Best results: run it from the repo of the app that renders your Builder content**, especially if that app already has Builder set up and custom components registered. The agent can then read your components, routing, and redirects and pre-fill parts of the interview, instead of asking you for them. You can still run it from this repo on its own, for example when there is no app yet. See "Running it from your app repo" below. In the first real run, starting from an app repo that already had Builder set up and 12 registered components let the agent see what was built and which data shapes the content had to map to. That is the run's own opinion from one migration, not a measurement.
+- It plans and advises. It does not run the migration itself, but your agent can, with your approval at each gate. If it has the Builder MCP, it can create models and sample entries in a sandbox space so you can test your data structure first, and in one real run the same connection wrote the whole import (`builder-mcp.md`).
+- It saves files only inside `migration-workspace/`, which is git-ignored (it offers to add that to `.gitignore` if needed). It asks before anything is published, archived, overwritten, or deleted in your Builder space.
+- It asks first and fills in what it can look up from your source, app repo, or space, and you confirm. Do not paste credentials or customer data into the conversation.
+- No agent? Read the files yourself in this order: `questionnaire.md`, `risks.md`, `playbook.md`, `considerations.md`, `builder-gotchas.md`, all in `cms-to-builder-migration/`.
 
-## Installing it into another repo
+## Setup
 
-Everything the skill needs is in the `cms-to-builder-migration/` folder. To use it in a repo that already has its own skills, copy that whole folder in as its own folder. For Claude Code, that is `.claude/skills/cms-to-builder-migration/`. Do not merge its files into a folder that already holds another skill. The entry file must stay named `SKILL.md`, because that is the name agents look for. Skills are found by folder, so it will not clash with a `SKILL.md` you already have elsewhere.
+1. Fork or clone this repo, or copy the `cms-to-builder-migration/` folder into your app repo (for Claude Code, `.claude/skills/cms-to-builder-migration/`). Keep the folder whole and the entry file named `SKILL.md`.
+2. Run it from the repo of the app that renders your Builder content if you can, especially one that already has Builder and custom components registered. The agent can then read your components, routing, and redirects and pre-fill parts of the interview (`code-context.md`). In the first real run, this sped up the mapping, because existing components decided most of it (opinion, one run, not measured). Without registered components, expect to build some before the pilot. Running from this repo alone also works.
+3. Add `migration-workspace/` to your app repo's `.gitignore`. The agent will check.
+4. Tell your agent: "Follow cms-to-builder-migration/SKILL.md and help me plan my migration."
 
-## Running it from your app repo (optional)
-
-If you run the skill from your application's repo, the agent can read your code and pre-fill parts of the interview: your registered components, routing and redirects, locale setup, and sometimes the old CMS's content types. See `cms-to-builder-migration/code-context.md`.
-
-- Keep this skill as its own repo and link or copy it into your app repo, so it does not drift from the maintained version. Check how your agent loads skills from another folder.
-- The agent will read your code. It is told never to open `.env` or other secret files, but check your own setup before you run it on sensitive code.
-- `migration-workspace/` must be git-ignored in your app repo too. Add it to that repo's `.gitignore`.
-- Code shows what your app does, not what is in your Builder space. The agent will ask you to confirm anything it found.
-- It is optional. The skill works without app code. In one real run, an app repo that already had Builder and registered components sped up the mapping, because existing components decided most of it (opinion, one run, not measured). Without registered components, expect to build components and make design decisions before the pilot.
+The agent is told never to open `.env` or other secret files. Check your own setup before running it on sensitive code.
 
 ## What is in it
 
@@ -39,7 +41,8 @@ If you run the skill from your application's repo, the agent can read your code 
 | `cms-to-builder-migration/code-context.md` | Optional: what to read from your app's code, and what the code cannot tell you |
 | `cms-to-builder-migration/source-access.md` | How to read the source safely (API, MCP, export, dump, crawl) and where source data goes |
 | `cms-to-builder-migration/post-migration-template.md` | A tracker for follow-up work after the migration: site code, cleanup, accepted losses, checks on the deployed site |
-| `cms-to-builder-migration/builder-mcp.md` | Optional: test your data structure in a sandbox with an agent and the Builder MCP before the pilot |
+| `cms-to-builder-migration/builder-mcp.md` | Optional: using an agent and the Builder MCP to test your data structure, and notes from one run that used it for the whole import |
+| `cms-to-builder-migration/profiles.md` | Light, standard, and large profiles: how deep to go, chosen by sizing signals. The safety rules do not change |
 | `cms-to-builder-migration/questionnaire.md` | Discovery questions, with why each matters and the decision it needs |
 | `cms-to-builder-migration/playbook.md` | Phases, gates, and the properties each phase should have |
 | `cms-to-builder-migration/considerations.md` | Checklists by area |
@@ -61,7 +64,7 @@ Everything else is a recommendation. You can choose differently if you understan
 
 ## Status
 
-Early draft. It has been run once on a real migration (Contentful to Builder, one working day, one operator, one space). It has not been tested in more than one agent. The Builder notes come from that run and one small sandbox space, so confirm them in yours before relying on them.
+Early draft. It has been run once on a real migration (Contentful to Builder, one working day, one operator, one space). It has not been tested in more than one agent. See `docs/open-questions.md` for what is still unproven. The Builder notes come from that run and one small sandbox space, so confirm them in yours before relying on them.
 
 ## Improving it
 
